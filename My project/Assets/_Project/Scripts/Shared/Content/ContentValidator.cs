@@ -176,6 +176,21 @@ namespace Game.Shared.Content
                 {
                     errors.Add($"item '{item.Id}': unknown slot type '{equipSlot.SlotType}'");
                 }
+                LookComponent look = item.Get<LookComponent>();
+                if (look != null)
+                {
+                    foreach (string hidden in look.Hides)
+                    {
+                        if (!slotTypes.Contains(hidden))
+                        {
+                            errors.Add($"item '{item.Id}': Look.Hides names unknown slot type '{hidden}'");
+                        }
+                    }
+                    if (equipSlot != null && !db.EquipmentSlots.Exists(s => s.SlotType == equipSlot.SlotType && s.Visible))
+                    {
+                        errors.Add($"item '{item.Id}': has a Look, but slot type '{equipSlot.SlotType}' is not visible on the character");
+                    }
+                }
                 if (item.Has<EquipmentComponent>() && equipSlot == null)
                 {
                     errors.Add($"item '{item.Id}': Equipment needs an EquipSlot");

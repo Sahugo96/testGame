@@ -686,6 +686,7 @@ namespace Game.Network
 
         private const byte EntityHasStatic = 1;
         private const byte EntityHasDynamic = 2;
+        private const byte EntityHasLook = 4;
 
         private static void WriteWorld(BinaryWriter w, WorldSnapshot m, Dictionary<EntityId, EntitySnapshot> sent)
         {
@@ -700,13 +701,24 @@ namespace Game.Network
                 bool dynamic = !known || !SameDynamic(e, before);
                 Id(w, e.Id);
                 w.Write((byte)e.Kind);
-                w.Write((byte)((known ? 0 : EntityHasStatic) | (dynamic ? EntityHasDynamic : 0)));
+                // A look travels when the entity is new to the client and when the player changes clothes; nothing has no look.
+                bool look = known ? !SameLook(e.Look, before.Look) : e.Look != null;
+                w.Write((byte)((known ? 0 : EntityHasStatic) | (dynamic ? EntityHasDynamic : 0) | (look ? EntityHasLook : 0)));
                 if (!known)
                 {
                     Str(w, e.DefinitionId);
                     Str(w, e.NameKey);
                     Str(w, e.DisplayName);
                     Str(w, e.Faction);
+                }
+                if (look)
+                {
+                    string[] items = e.Look ?? new string[0];
+                    w.Write((byte)items.Length);
+                    foreach (string item in items)
+                    {
+                        Str(w, item);
+                    }
                 }
                 if (dynamic)
                 {
@@ -742,6 +754,26 @@ namespace Game.Network
                     sent[pair.Key] = pair.Value;
                 }
             }
+        }
+
+        private static bool SameLook(string[] a, string[] b)
+        {
+            if (ReferenceEquals(a, b))
+            {
+                return true;
+            }
+            if (a == null || b == null || a.Length != b.Length)
+            {
+                return false;
+            }
+            for (int i = 0; i < a.Length; i++)
+            {
+                if (a[i] != b[i])
+                {
+                    return false;
+                }
+            }
+            return true;
         }
 
         private static bool SameDynamic(EntitySnapshot a, EntitySnapshot b)
@@ -781,6 +813,18 @@ namespace Game.Network
                     e.NameKey = Str(r);
                     e.DisplayName = Str(r);
                     e.Faction = Str(r);
+                }
+                if ((flags & EntityHasLook) != 0)
+                {
+                    e.Look = new string[r.ReadByte()];
+                    for (int k = 0; k < e.Look.Length; k++)
+                    {
+                        e.Look[k] = Str(r);
+                    }
+                }
+                else
+                {
+                    e.LookOmitted = true;
                 }
                 if ((flags & EntityHasDynamic) != 0)
                 {

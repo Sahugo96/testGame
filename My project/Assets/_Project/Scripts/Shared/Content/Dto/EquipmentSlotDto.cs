@@ -15,5 +15,7 @@ namespace Game.Shared.Content.Dto
         public bool IsOffHand;
         /// <summary>Socket limit of items in this slot (04, 7.9.1); the same for the whole Group (validator).</summary>
         public int SocketCap;
+        /// <summary>The item worn here is seen on the character: other players are told what it is (04, 7.9.1).</summary>
+        public bool Visible;
     }
 }

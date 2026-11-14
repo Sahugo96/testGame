@@ -25,6 +25,15 @@ namespace Game.Shared.Protocol
         public EntityId TargetOfId;
 
         /// <summary>
+        /// What a player wears where it is seen (04, 7.9.1): item definition ids of ContentDatabase.VisibleSlots, in that
+        /// order, null for an empty slot. Null for everything that is not a player. The client dresses the figure from it.
+        /// </summary>
+        public string[] Look;
+
+        /// <summary>Wire only: the look was left out because it has not changed; NetworkClientSession restores it.</summary>
+        public bool LookOmitted;
+
+        /// <summary>
         /// Wire only: the server left out position, health, statuses and target because they are the same as in the last
         /// snapshot it sent to this client. NetworkClientSession fills them in from that snapshot and clears the flag.
         /// </summary>

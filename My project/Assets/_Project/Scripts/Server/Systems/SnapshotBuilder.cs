@@ -51,10 +51,43 @@ namespace Game.Server.Systems
                     MaxHealth = vitals.MaxHealth,
                     IsDead = vitals.IsDead,
                     IsCasting = world.Casts.Has(id) && world.Casts.Get(id).IsCasting,
+                    Look = identity.Kind == EntityKind.Player ? LookOf(_ctx.GetPlayer(id)) : null,
                 });
             }
             return new WorldSnapshot { Tick = tick, ServerTime = _ctx.Time, Entities = entities.ToArray() };
         }
+
+        /// <summary>
+        /// What the player wears in the visible slots (EntitySnapshot.Look). The array is kept on the player and replaced
+        /// only when it changes, so an unchanged look costs a few comparisons per snapshot and is not sent again.
+        /// </summary>
+        private string[] LookOf(PlayerCharacter player)
+        {
+            if (player == null)
+            {
+                return null;
+            }
+            List<EquipmentSlotDto> slots = _ctx.Content.VisibleSlots;
+            string[] look = player.Look;
+            bool same = look != null && look.Length == slots.Count;
+            for (int i = 0; same && i < slots.Count; i++)
+            {
+                same = look[i] == WornIn(player, slots[i]);
+            }
+            if (!same)
+            {
+                look = new string[slots.Count];
+                for (int i = 0; i < slots.Count; i++)
+                {
+                    look[i] = WornIn(player, slots[i]);
+                }
+                player.Look = look;
+            }
+            return look;
+        }
+
+        private static string WornIn(PlayerCharacter player, EquipmentSlotDto slot) =>
+            player.Equipment.TryGetValue(slot.Id, out ItemInstance item) ? item.DefinitionId : null;
 
         /// <summary>An item with its details for market, mail and order windows.</summary>
         public static ItemSlotSnapshot Slot(ItemInstance item, int index) => new ItemSlotSnapshot

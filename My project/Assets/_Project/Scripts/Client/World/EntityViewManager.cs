@@ -91,6 +91,11 @@ namespace Game.Client.World
                     view = Create(entity);
                     view.Snap(entity.Position, entity.Yaw);
                 }
+                else if (entity.Kind == EntityKind.Player && !CharacterLooks.Same(view.Look, entity.Look))
+                {
+                    // The player changed clothes: dress the figure again.
+                    view.SetFigure(CharacterLooks.Build(_ctx.Content, entity.Look), entity.Look);
+                }
                 view.SetInterval(_interval);
                 view.SetTarget(entity.Position, entity.Yaw, entity.IsDead);
             }
@@ -151,7 +156,11 @@ namespace Game.Client.World
             var go = new GameObject($"{entity.Kind}_{entity.DefinitionId}_{entity.Id.Value}");
             go.transform.SetParent(transform, false);
             EntityView view = go.AddComponent<EntityView>();
-            view.Init(entity.Id, _interval, WorldFigures.Build(ShapeFor(entity), ColorFor(entity)), WorldPalette.Dead, FacingFor(entity));
+            // A player is dressed from what they wear; everything else has a figure of its own.
+            Figure figure = entity.Kind == EntityKind.Player
+                ? CharacterLooks.Build(_ctx.Content, entity.Look)
+                : WorldFigures.Build(ShapeFor(entity), ColorFor(entity));
+            view.Init(entity.Id, _interval, figure, entity.Look, WorldPalette.Dead, FacingFor(entity));
             _views[entity.Id] = view;
             _byCollider[view.Collider] = entity.Id;
             if (entity.Id == _ctx.State.LocalPlayerId)
@@ -203,31 +212,8 @@ namespace Game.Client.World
                     return FindStation(entity.DefinitionId)?.VisualShape;
                 case EntityKind.Mob:
                     return _ctx.Content.Mobs.TryGetValue(entity.DefinitionId, out MobDto mob) ? mob.VisualShape : null;
-                case EntityKind.Player:
-                    return PlayerShape(entity.DefinitionId);
                 default:
                     return null;
-            }
-        }
-
-        /// <summary>
-        /// Temporary (DEFAULT): a class has no look of its own in the content yet, so the figure follows its primary
-        /// attribute — intelligence gives a robe and a staff, strength a helmet, a sword and a shield.
-        /// </summary>
-        private string PlayerShape(string classId)
-        {
-            if (classId == null || !_ctx.Content.Classes.TryGetValue(classId, out ClassDefinition cls))
-            {
-                return WorldFigures.Humanoid;
-            }
-            switch (cls.PrimaryAttribute)
-            {
-                case StatId.Intelligence:
-                    return WorldFigures.Caster;
-                case StatId.Strength:
-                    return WorldFigures.Fighter;
-                default:
-                    return WorldFigures.Humanoid;
             }
         }
 
@@ -242,10 +228,6 @@ namespace Game.Client.World
             {
                 return _ctx.Content.Items.TryGetValue(entity.DefinitionId ?? string.Empty, out ItemDefinition item)
                     ? HudPalette.ForRarity(item.Rarity) : WorldPalette.Dead;
-            }
-            if (entity.Kind == EntityKind.Player)
-            {
-                return entity.Id == _ctx.State.LocalPlayerId ? WorldPalette.LocalPlayer : WorldPalette.OtherPlayer;
             }
             if (_ctx.Content.Mobs.TryGetValue(entity.DefinitionId, out MobDto mob)
                 && ColorUtility.TryParseHtmlString(mob.VisualColor, out Color color))

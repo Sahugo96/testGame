@@ -78,6 +78,10 @@ namespace Game.Network
                         entity.DisplayName = before.DisplayName;
                         entity.Faction = before.Faction;
                     }
+                    if (entity.LookOmitted)
+                    {
+                        entity.Look = before.Look;
+                    }
                     if (entity.DynamicOmitted)
                     {
                         entity.Position = before.Position;
@@ -91,6 +95,7 @@ namespace Game.Network
                     }
                 }
                 entity.DynamicOmitted = false;
+                entity.LookOmitted = false;
                 now[entity.Id] = entity;
             }
             _entities = now;

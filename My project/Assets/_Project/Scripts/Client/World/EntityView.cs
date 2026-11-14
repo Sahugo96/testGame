@@ -35,6 +35,9 @@ namespace Game.Client.World
         public EntityId Id { get; private set; }
         public Collider Collider { get; private set; }
 
+        /// <summary>The look the figure was dressed from (players only): compared with the server's to see when to re-dress.</summary>
+        public string[] Look { get; private set; }
+
         /// <summary>Width of the figure on the ground (for the target marker).</summary>
         public float Footprint => Mathf.Max(_figure.Size.x, _figure.Size.z);
 
@@ -42,28 +45,53 @@ namespace Game.Client.World
         public float GroundOffset => -_heightOffset;
 
         /// <summary>`modelYaw` turns the figure itself (degrees): for things whose direction the server does not send.</summary>
-        public void Init(EntityId id, float interval, Figure figure, Color deadColor, float modelYaw)
+        public void Init(EntityId id, float interval, Figure figure, string[] look, Color deadColor, float modelYaw)
         {
             _modelFacing = Quaternion.Euler(0f, modelYaw, 0f);
             Id = id;
             _interval = interval;
+            _deadMaterial = WorldPrimitives.Colored(deadColor);
+            Collider = gameObject.AddComponent<BoxCollider>();
+            SetFigure(figure, look);
+        }
+
+        /// <summary>
+        /// Puts a figure on the entity, replacing the previous one (a player changed clothes). The entity keeps its
+        /// place, its collider and its state; a motion clip that was playing ends.
+        /// </summary>
+        public void SetFigure(Figure figure, string[] look)
+        {
+            if (_figure != null)
+            {
+                // Destroy acts at the end of the frame: hide the old model now so the two are never seen together.
+                _figure.Model.gameObject.SetActive(false);
+                Destroy(_figure.Model.gameObject);
+            }
             _figure = figure;
+            Look = look;
             _heightOffset = figure.Size.y * 0.5f;
             figure.Model.SetParent(transform, false);
-            figure.Model.localPosition = new Vector3(0f, -_heightOffset, 0f);
-            figure.Model.localRotation = _modelFacing;
-            BoxCollider box = gameObject.AddComponent<BoxCollider>();
-            box.size = figure.Size;
-            Collider = box;
+            ((BoxCollider)Collider).size = figure.Size;
             _renderers = figure.Model.GetComponentsInChildren<Renderer>();
             _aliveMaterials = new Material[_renderers.Length];
             for (int i = 0; i < _renderers.Length; i++)
             {
                 _aliveMaterials[i] = _renderers[i].sharedMaterial;
+                if (_isDead)
+                {
+                    _renderers[i].sharedMaterial = _deadMaterial;
+                }
             }
-            _deadMaterial = WorldPrimitives.Colored(deadColor);
             _motion = new FigureMotion(figure);
             _clipPlayer = figure.Rig != null ? new HumanClipPlayer(figure.Rig) : null;
+            PoseModel();
+        }
+
+        /// <summary>Stands the model up or lays it down according to how far the fall has gone.</summary>
+        private void PoseModel()
+        {
+            _figure.Model.localRotation = _modelFacing * Quaternion.Euler(FallDegrees * _fall, 0f, 0f);
+            _figure.Model.localPosition = new Vector3(0f, -_heightOffset + _figure.LieHeight * _fall, 0f);
         }
 
         /// <summary>Plays a motion clip (an emote) once; a step or death ends it. Figures without a skeleton ignore it.</summary>
@@ -122,8 +150,7 @@ namespace Game.Client.World
             if (_fall != fallTarget)
             {
                 _fall = Mathf.MoveTowards(_fall, fallTarget, deltaTime / FallSeconds);
-                _figure.Model.localRotation = _modelFacing * Quaternion.Euler(FallDegrees * _fall, 0f, 0f);
-                _figure.Model.localPosition = new Vector3(0f, -_heightOffset + _figure.LieHeight * _fall, 0f);
+                PoseModel();
             }
             bool posed = _clipPlayer != null && _clipPlayer.IsPlaying;
             if (posed)

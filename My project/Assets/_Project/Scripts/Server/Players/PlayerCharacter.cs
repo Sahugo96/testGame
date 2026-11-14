@@ -21,6 +21,8 @@ namespace Game.Server.Players
         public readonly Dictionary<StatId, float> Attributes = new Dictionary<StatId, float>();
         public Inventory Bag;
         public readonly Dictionary<string, ItemInstance> Equipment = new Dictionary<string, ItemInstance>();
+        /// <summary>The last look sent to clients (SnapshotBuilder): replaced by a new array only when the visible equipment changes.</summary>
+        public string[] Look;
         public readonly Dictionary<string, float> Mastery = new Dictionary<string, float>();
         public readonly Dictionary<string, SkillCooldown> SkillCooldowns = new Dictionary<string, SkillCooldown>();
         public readonly Dictionary<string, float> ConsumableCooldowns = new Dictionary<string, float>();

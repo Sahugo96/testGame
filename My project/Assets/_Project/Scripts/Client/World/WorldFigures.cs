@@ -13,10 +13,7 @@ namespace Game.Client.World
     /// </summary>
     public static partial class WorldFigures
     {
-        /// <summary>Keys that are not written in the content: players by class, drops.</summary>
-        public const string Humanoid = "Humanoid";
-        public const string Caster = "Caster";
-        public const string Fighter = "Fighter";
+        /// <summary>A key that is not written in the content: drops. Players are dressed by <see cref="CharacterLooks"/>.</summary>
         public const string Loot = "Loot";
         private const string Fallback = "Capsule";
 
@@ -24,9 +21,6 @@ namespace Game.Client.World
 
         private static readonly Dictionary<string, Recipe> Recipes = new Dictionary<string, Recipe>(StringComparer.Ordinal)
         {
-            { Humanoid, PlainHumanoid },
-            { Caster, CasterHumanoid },
-            { Fighter, FighterHumanoid },
             { "Merchant", Merchant },
             { "Dummy", Dummy },
             { "Wolf", Wolf },

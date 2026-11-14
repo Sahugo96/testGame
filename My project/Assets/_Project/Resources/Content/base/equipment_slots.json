@@ -8,7 +8,19 @@
       "MinRingSlots": 0,
       "IsMainHand": false,
       "IsOffHand": false,
-      "SocketCap": 1
+      "SocketCap": 1,
+      "Visible": true
+    },
+    {
+      "Id": "Face",
+      "SlotType": "Face",
+      "Group": "Clothing",
+      "NameKey": "slot.face",
+      "MinRingSlots": 0,
+      "IsMainHand": false,
+      "IsOffHand": false,
+      "SocketCap": 1,
+      "Visible": true
     },
     {
       "Id": "Body",
@@ -18,7 +30,8 @@
       "MinRingSlots": 0,
       "IsMainHand": false,
       "IsOffHand": false,
-      "SocketCap": 1
+      "SocketCap": 1,
+      "Visible": true
     },
     {
       "Id": "Hands",
@@ -28,7 +41,8 @@
       "MinRingSlots": 0,
       "IsMainHand": false,
       "IsOffHand": false,
-      "SocketCap": 1
+      "SocketCap": 1,
+      "Visible": true
     },
     {
       "Id": "Legs",
@@ -38,7 +52,8 @@
       "MinRingSlots": 0,
       "IsMainHand": false,
       "IsOffHand": false,
-      "SocketCap": 1
+      "SocketCap": 1,
+      "Visible": true
     },
     {
       "Id": "Feet",
@@ -48,7 +63,19 @@
       "MinRingSlots": 0,
       "IsMainHand": false,
       "IsOffHand": false,
-      "SocketCap": 1
+      "SocketCap": 1,
+      "Visible": true
+    },
+    {
+      "Id": "Costume",
+      "SlotType": "Costume",
+      "Group": "Costume",
+      "NameKey": "slot.costume",
+      "MinRingSlots": 0,
+      "IsMainHand": false,
+      "IsOffHand": false,
+      "SocketCap": 0,
+      "Visible": true
     },
     {
       "Id": "Ring1",
@@ -58,7 +85,8 @@
       "MinRingSlots": 1,
       "IsMainHand": false,
       "IsOffHand": false,
-      "SocketCap": 0
+      "SocketCap": 0,
+      "Visible": false
     },
     {
       "Id": "Ring2",
@@ -68,7 +96,8 @@
       "MinRingSlots": 2,
       "IsMainHand": false,
       "IsOffHand": false,
-      "SocketCap": 0
+      "SocketCap": 0,
+      "Visible": false
     },
     {
       "Id": "Ring3",
@@ -78,7 +107,8 @@
       "MinRingSlots": 3,
       "IsMainHand": false,
       "IsOffHand": false,
-      "SocketCap": 0
+      "SocketCap": 0,
+      "Visible": false
     },
     {
       "Id": "Ring4",
@@ -88,7 +118,8 @@
       "MinRingSlots": 4,
       "IsMainHand": false,
       "IsOffHand": false,
-      "SocketCap": 0
+      "SocketCap": 0,
+      "Visible": false
     },
     {
       "Id": "Necklace",
@@ -98,7 +129,30 @@
       "MinRingSlots": 0,
       "IsMainHand": false,
       "IsOffHand": false,
-      "SocketCap": 0
+      "SocketCap": 0,
+      "Visible": false
+    },
+    {
+      "Id": "Artifact",
+      "SlotType": "Artifact",
+      "Group": "Jewelry",
+      "NameKey": "slot.artifact",
+      "MinRingSlots": 0,
+      "IsMainHand": false,
+      "IsOffHand": false,
+      "SocketCap": 0,
+      "Visible": false
+    },
+    {
+      "Id": "Totem",
+      "SlotType": "Totem",
+      "Group": "Jewelry",
+      "NameKey": "slot.totem",
+      "MinRingSlots": 0,
+      "IsMainHand": false,
+      "IsOffHand": false,
+      "SocketCap": 0,
+      "Visible": false
     },
     {
       "Id": "MainHand",
@@ -108,7 +162,8 @@
       "MinRingSlots": 0,
       "IsMainHand": true,
       "IsOffHand": false,
-      "SocketCap": 2
+      "SocketCap": 2,
+      "Visible": true
     },
     {
       "Id": "OffHand",
@@ -118,7 +173,8 @@
       "MinRingSlots": 0,
       "IsMainHand": false,
       "IsOffHand": true,
-      "SocketCap": 2
+      "SocketCap": 2,
+      "Visible": true
     }
   ]
 }

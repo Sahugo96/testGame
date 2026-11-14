@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Game.Client.World
@@ -14,65 +13,46 @@ namespace Game.Client.World
         private static readonly Color Background = new Color(0.12f, 0.11f, 0.1f, 1f);
         private const float CameraFieldOfView = 40f;
         private const float RotationDegreesPerSecond = 25f;
+        private const float FullTurnDegrees = 360f;
         private const int TextureSize = 512;
         private const int DepthBits = 16;
 
-        private readonly List<GameObject> _attachments = new List<GameObject>();
         private Camera _camera;
         private Transform _model;
+        private float _turn;
 
         public RenderTexture Texture { get; private set; }
 
-        /// <summary>`bodyColor` — the colour of the character's clothes (the same as in the world).</summary>
-        public static CharacterPreview Create(Color bodyColor)
+        public static CharacterPreview Create()
         {
             var go = new GameObject("CharacterPreview");
             CharacterPreview preview = go.AddComponent<CharacterPreview>();
-            preview.Build(bodyColor);
+            preview.Build();
             return preview;
         }
 
         public void SetVisible(bool visible) => _camera.enabled = visible;
 
-        /// <summary>Rebuilds placeholder parts: one entry per equipped item (slot type and color).</summary>
-        public void ShowEquipment(IEnumerable<KeyValuePair<string, Color>> equipped)
+        /// <summary>Shows a figure (the character dressed as in the world) in place of the previous one.</summary>
+        public void Show(Figure figure)
         {
-            foreach (GameObject attachment in _attachments)
+            if (_model != null)
             {
-                Destroy(attachment);
+                _model.gameObject.SetActive(false);
+                Destroy(_model.gameObject);
             }
-            _attachments.Clear();
-            var ringsShown = 0;
-            foreach (KeyValuePair<string, Color> item in equipped)
-            {
-                if (!PreviewAttachments.BySlotType.TryGetValue(item.Key, out PreviewAttachment part))
-                {
-                    continue;
-                }
-                Vector3 position = part.Position;
-                if (item.Key == "Ring" && ringsShown++ % 2 == 1)
-                {
-                    position.x = -position.x;
-                }
-                Spawn(part.Shape, position, part.Scale, item.Value);
-                if (part.Mirrored)
-                {
-                    Spawn(part.Shape, new Vector3(-position.x, position.y, position.z), part.Scale, item.Value);
-                }
-            }
-        }
-
-        private void Build(Color bodyColor)
-        {
-            transform.position = StagePosition;
-            // The same figure as in the world, without class gear: equipped items are shown as parts on top of it.
-            _model = WorldFigures.Build(WorldFigures.Humanoid, bodyColor).Model;
+            _model = figure.Model;
             _model.SetParent(transform, false);
+            _model.localRotation = Quaternion.Euler(0f, _turn, 0f);
             foreach (Transform part in _model.GetComponentsInChildren<Transform>())
             {
                 part.gameObject.layer = RenderLayers.Preview;
             }
+        }
 
+        private void Build()
+        {
+            transform.position = StagePosition;
             Texture = new RenderTexture(TextureSize, TextureSize, DepthBits);
             var cameraObject = new GameObject("PreviewCamera");
             cameraObject.transform.SetParent(transform, false);
@@ -87,18 +67,12 @@ namespace Game.Client.World
             _camera.enabled = false;
         }
 
-        private void Spawn(PrimitiveType shape, Vector3 position, Vector3 scale, Color color)
-        {
-            GameObject part = WorldPrimitives.Part("Equipment", _model, shape, position, scale, Vector3.zero, WorldPrimitives.Colored(color)).gameObject;
-            part.layer = RenderLayers.Preview;
-            _attachments.Add(part);
-        }
-
         private void Update()
         {
-            if (_camera.enabled)
+            if (_camera.enabled && _model != null)
             {
-                _model.Rotate(0f, RotationDegreesPerSecond * Time.deltaTime, 0f);
+                _turn = Mathf.Repeat(_turn + RotationDegreesPerSecond * Time.deltaTime, FullTurnDegrees);
+                _model.localRotation = Quaternion.Euler(0f, _turn, 0f);
             }
         }
 

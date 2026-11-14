@@ -2875,6 +2875,70 @@
   {
    "Key": "error.emote_too_fast",
    "Value": "Эмоции — не так часто"
+  },
+  {
+   "Key": "slot.face",
+   "Value": "Лицо"
+  },
+  {
+   "Key": "slot.costume",
+   "Value": "Костюм"
+  },
+  {
+   "Key": "slot.artifact",
+   "Value": "Артефакт"
+  },
+  {
+   "Key": "slot.totem",
+   "Value": "Тотем"
+  },
+  {
+   "Key": "slot_type.Face",
+   "Value": "Аксессуар на лицо"
+  },
+  {
+   "Key": "slot_type.Costume",
+   "Value": "Костюм"
+  },
+  {
+   "Key": "slot_type.Artifact",
+   "Value": "Артефакт"
+  },
+  {
+   "Key": "slot_type.Totem",
+   "Value": "Тотем"
+  },
+  {
+   "Key": "item.carnival_mask.name",
+   "Value": "Карнавальная маска"
+  },
+  {
+   "Key": "item.carnival_mask.desc",
+   "Value": "Закрывает глаза, но не намерения. Под закрытым шлемом не видна."
+  },
+  {
+   "Key": "item.festive_costume.name",
+   "Value": "Праздничный костюм"
+  },
+  {
+   "Key": "item.festive_costume.desc",
+   "Value": "Надевается поверх брони: вид меняется, защита остаётся прежней."
+  },
+  {
+   "Key": "item.ember_artifact.name",
+   "Value": "Тлеющий артефакт"
+  },
+  {
+   "Key": "item.ember_artifact.desc",
+   "Value": "Тёплый на ощупь осколок древней печи."
+  },
+  {
+   "Key": "item.wolf_totem.name",
+   "Value": "Волчий тотем"
+  },
+  {
+   "Key": "item.wolf_totem.desc",
+   "Value": "Резная фигурка, придающая стойкости."
   }
  ]
 }

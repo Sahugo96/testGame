@@ -124,6 +124,16 @@ namespace Game.Shared.Content.Items
                 }
                 return new AffixesComponent { PoolId = dto.Pool };
             });
+            registry.Register(ItemComponentTypes.Look, needsSlot, (dto, ctx, err) =>
+            {
+                if (string.IsNullOrEmpty(dto.Model))
+                {
+                    err.Add($"{ctx}: Look.Model is empty");
+                }
+                var component = new LookComponent { Model = dto.Model, Color = dto.Color, Trim = dto.Trim };
+                component.Hides.AddRange(dto.Hides ?? new string[0]);
+                return component;
+            });
             return registry;
         }
     }

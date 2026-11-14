@@ -54,6 +54,24 @@ namespace Game.Shared.Content
             return 0;
         }
 
+        /// <summary>
+        /// Slots whose item is seen on the character, in content order. A player's look travels as the item ids of
+        /// exactly these slots in exactly this order (EntitySnapshot.Look), so both sides must use this list.
+        /// </summary>
+        public List<EquipmentSlotDto> VisibleSlots
+        {
+            get
+            {
+                if (_visibleSlots == null)
+                {
+                    _visibleSlots = EquipmentSlots.FindAll(s => s.Visible);
+                }
+                return _visibleSlots;
+            }
+        }
+
+        private List<EquipmentSlotDto> _visibleSlots;
+
         /// <summary>Experience to the next level by level (index = level - 1); the last level is the cap.</summary>
         public readonly List<int> ExperienceToNext = new List<int>();
 

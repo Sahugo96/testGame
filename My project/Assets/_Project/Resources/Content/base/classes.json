@@ -207,6 +207,26 @@
         {
           "ItemId": "golem_heart",
           "Count": 1
+        },
+        {
+          "ItemId": "carnival_mask",
+          "Count": 1,
+          "Equip": false
+        },
+        {
+          "ItemId": "festive_costume",
+          "Count": 1,
+          "Equip": false
+        },
+        {
+          "ItemId": "ember_artifact",
+          "Count": 1,
+          "Equip": false
+        },
+        {
+          "ItemId": "wolf_totem",
+          "Count": 1,
+          "Equip": false
         }
       ]
     },
@@ -429,6 +449,26 @@
         {
           "ItemId": "golem_heart",
           "Count": 1
+        },
+        {
+          "ItemId": "carnival_mask",
+          "Count": 1,
+          "Equip": false
+        },
+        {
+          "ItemId": "festive_costume",
+          "Count": 1,
+          "Equip": false
+        },
+        {
+          "ItemId": "ember_artifact",
+          "Count": 1,
+          "Equip": false
+        },
+        {
+          "ItemId": "wolf_totem",
+          "Count": 1,
+          "Equip": false
         }
       ]
     }

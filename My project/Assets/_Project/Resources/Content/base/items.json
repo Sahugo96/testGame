@@ -46,6 +46,12 @@
         {
           "Type": "Affixes",
           "Pool": "weapon"
+        },
+        {
+          "Type": "Look",
+          "Model": "Staff",
+          "Color": "#8D5A2E",
+          "Trim": "#7FD4FF"
         }
       ]
     },
@@ -95,6 +101,12 @@
         {
           "Type": "Affixes",
           "Pool": "armor"
+        },
+        {
+          "Type": "Look",
+          "Model": "Hood",
+          "Color": "#7A5FD0",
+          "Trim": "#E0B040"
         }
       ]
     },
@@ -152,6 +164,12 @@
           ],
           "SocketCount": 1,
           "SocketChance": 0.3
+        },
+        {
+          "Type": "Look",
+          "Model": "Robe",
+          "Color": "#7A5FD0",
+          "Trim": "#E0B040"
         }
       ]
     },
@@ -246,6 +264,12 @@
         {
           "Type": "Affixes",
           "Pool": "armor"
+        },
+        {
+          "Type": "Look",
+          "Model": "Cap",
+          "Color": "#9AA2AE",
+          "Trim": "#6B727D"
         }
       ]
     },
@@ -308,6 +332,12 @@
           ],
           "SocketCount": 1,
           "SocketChance": 0.3
+        },
+        {
+          "Type": "Look",
+          "Model": "Plate",
+          "Color": "#9AA2AE",
+          "Trim": "#6B727D"
         }
       ]
     },
@@ -352,6 +382,12 @@
         {
           "Type": "Affixes",
           "Pool": "armor"
+        },
+        {
+          "Type": "Look",
+          "Model": "Gloves",
+          "Color": "#8F6238",
+          "Trim": "#5A3A1E"
         }
       ]
     },
@@ -404,6 +440,12 @@
           ],
           "SocketCount": 1,
           "SocketChance": 0.25
+        },
+        {
+          "Type": "Look",
+          "Model": "Sword",
+          "Color": "#C9D1DC",
+          "Trim": "#8D94A1"
         }
       ]
     },
@@ -448,6 +490,12 @@
         {
           "Type": "Affixes",
           "Pool": "weapon"
+        },
+        {
+          "Type": "Look",
+          "Model": "Shield",
+          "Color": "#8D5A2E",
+          "Trim": "#8D94A1"
         }
       ]
     },
@@ -508,6 +556,12 @@
           ],
           "SocketCount": 2,
           "SocketChance": 0.5
+        },
+        {
+          "Type": "Look",
+          "Model": "Axe",
+          "Color": "#C9D1DC",
+          "Trim": "#E0B040"
         }
       ]
     },
@@ -696,6 +750,12 @@
           ],
           "SocketCount": 2,
           "SocketChance": 1.0
+        },
+        {
+          "Type": "Look",
+          "Model": "Sword",
+          "Color": "#B9D3F5",
+          "Trim": "#E0B040"
         }
       ]
     },
@@ -747,6 +807,12 @@
         {
           "Type": "Affixes",
           "Pool": "weapon"
+        },
+        {
+          "Type": "Look",
+          "Model": "Shield",
+          "Color": "#6F93CC",
+          "Trim": "#E0B040"
         }
       ]
     },
@@ -806,6 +872,12 @@
           ],
           "SocketCount": 1,
           "SocketChance": 1.0
+        },
+        {
+          "Type": "Look",
+          "Model": "Plate",
+          "Color": "#6F93CC",
+          "Trim": "#E0B040"
         }
       ]
     },
@@ -865,6 +937,15 @@
           ],
           "SocketCount": 1,
           "SocketChance": 1.0
+        },
+        {
+          "Type": "Look",
+          "Model": "Helm",
+          "Color": "#DDE3EA",
+          "Trim": "#E0B040",
+          "Hides": [
+            "Face"
+          ]
         }
       ]
     },
@@ -916,6 +997,12 @@
         {
           "Type": "Affixes",
           "Pool": "armor"
+        },
+        {
+          "Type": "Look",
+          "Model": "Gauntlets",
+          "Color": "#6F93CC",
+          "Trim": "#E0B040"
         }
       ]
     },
@@ -967,6 +1054,12 @@
         {
           "Type": "Affixes",
           "Pool": "armor"
+        },
+        {
+          "Type": "Look",
+          "Model": "Greaves",
+          "Color": "#6F93CC",
+          "Trim": "#E0B040"
         }
       ]
     },
@@ -1018,6 +1111,12 @@
         {
           "Type": "Affixes",
           "Pool": "armor"
+        },
+        {
+          "Type": "Look",
+          "Model": "PlateBoots",
+          "Color": "#6F93CC",
+          "Trim": "#E0B040"
         }
       ]
     },
@@ -1064,6 +1163,12 @@
         {
           "Type": "Affixes",
           "Pool": "armor"
+        },
+        {
+          "Type": "Look",
+          "Model": "Gloves",
+          "Color": "#5A93C8",
+          "Trim": "#E0B040"
         }
       ]
     },
@@ -1110,6 +1215,12 @@
         {
           "Type": "Affixes",
           "Pool": "armor"
+        },
+        {
+          "Type": "Look",
+          "Model": "Trousers",
+          "Color": "#5A93C8",
+          "Trim": "#2C4F86"
         }
       ]
     },
@@ -1156,6 +1267,12 @@
         {
           "Type": "Affixes",
           "Pool": "armor"
+        },
+        {
+          "Type": "Look",
+          "Model": "Boots",
+          "Color": "#5A93C8",
+          "Trim": "#8F6238"
         }
       ]
     },
@@ -1191,6 +1308,159 @@
               "Stat": "MainManaRegen",
               "Op": "Add",
               "Value": 0.5
+            }
+          ]
+        },
+        {
+          "Type": "Upgradeable",
+          "Rules": "default"
+        },
+        {
+          "Type": "Affixes",
+          "Pool": "jewelry"
+        }
+      ]
+    },
+    {
+      "Id": "carnival_mask",
+      "NameKey": "item.carnival_mask.name",
+      "DescriptionKey": "item.carnival_mask.desc",
+      "Icon": "carnival_mask",
+      "Category": "Armor",
+      "Rarity": "Uncommon",
+      "ItemLevel": 1,
+      "RequiredLevel": 1,
+      "ClassRestriction": [],
+      "Binding": "OnEquip",
+      "Components": [
+        {
+          "Type": "Equipment"
+        },
+        {
+          "Type": "EquipSlot",
+          "SlotType": "Face",
+          "Hands": 1
+        },
+        {
+          "Type": "Stats",
+          "Stats": [
+            {
+              "Stat": "CritChance",
+              "Op": "Add",
+              "Value": 0.01
+            }
+          ]
+        },
+        {
+          "Type": "Look",
+          "Model": "Mask",
+          "Color": "#C0392B",
+          "Trim": "#E0B040"
+        }
+      ]
+    },
+    {
+      "Id": "festive_costume",
+      "NameKey": "item.festive_costume.name",
+      "DescriptionKey": "item.festive_costume.desc",
+      "Icon": "festive_costume",
+      "Category": "Armor",
+      "Rarity": "Rare",
+      "ItemLevel": 1,
+      "RequiredLevel": 1,
+      "ClassRestriction": [],
+      "Binding": "OnEquip",
+      "Components": [
+        {
+          "Type": "Equipment"
+        },
+        {
+          "Type": "EquipSlot",
+          "SlotType": "Costume",
+          "Hands": 1
+        },
+        {
+          "Type": "Look",
+          "Model": "Outfit",
+          "Color": "#B03A48",
+          "Trim": "#E0B040",
+          "Hides": [
+            "Head",
+            "Body",
+            "Hands",
+            "Legs",
+            "Feet"
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "ember_artifact",
+      "NameKey": "item.ember_artifact.name",
+      "DescriptionKey": "item.ember_artifact.desc",
+      "Icon": "ember_artifact",
+      "Category": "Jewelry",
+      "Rarity": "Rare",
+      "ItemLevel": 1,
+      "RequiredLevel": 1,
+      "ClassRestriction": [],
+      "Binding": "OnEquip",
+      "Components": [
+        {
+          "Type": "Equipment"
+        },
+        {
+          "Type": "EquipSlot",
+          "SlotType": "Artifact",
+          "Hands": 1
+        },
+        {
+          "Type": "Stats",
+          "Stats": [
+            {
+              "Stat": "MaxMainMana",
+              "Op": "Add",
+              "Value": 10
+            }
+          ]
+        },
+        {
+          "Type": "Upgradeable",
+          "Rules": "default"
+        },
+        {
+          "Type": "Affixes",
+          "Pool": "jewelry"
+        }
+      ]
+    },
+    {
+      "Id": "wolf_totem",
+      "NameKey": "item.wolf_totem.name",
+      "DescriptionKey": "item.wolf_totem.desc",
+      "Icon": "wolf_totem",
+      "Category": "Jewelry",
+      "Rarity": "Uncommon",
+      "ItemLevel": 1,
+      "RequiredLevel": 1,
+      "ClassRestriction": [],
+      "Binding": "OnEquip",
+      "Components": [
+        {
+          "Type": "Equipment"
+        },
+        {
+          "Type": "EquipSlot",
+          "SlotType": "Totem",
+          "Hands": 1
+        },
+        {
+          "Type": "Stats",
+          "Stats": [
+            {
+              "Stat": "MaxHealth",
+              "Op": "Add",
+              "Value": 15
             }
           ]
         },

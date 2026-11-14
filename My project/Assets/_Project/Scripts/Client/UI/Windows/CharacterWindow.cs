@@ -68,7 +68,7 @@ namespace Game.Client.UI.Windows
             UiFactory.Place(_title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), Vector2.zero,
                 new Vector2(EquipmentWidth - 2f * (SlotSize + HudLayout.Gap), TitleHeight));
 
-            _preview = CharacterPreview.Create(WorldPalette.LocalPlayer);
+            _preview = CharacterPreview.Create();
             RectTransform portrait = UiFactory.Rect("Portrait", _equipmentArea);
             portrait.anchorMin = Vector2.zero;
             portrait.anchorMax = Vector2.one;
@@ -139,7 +139,6 @@ namespace Game.Client.UI.Windows
 
             LayoutSlots(state);
             _equipped.Clear();
-            var previewParts = new List<KeyValuePair<string, Color>>();
             foreach (EquipmentSlotSnapshot slot in state.Equipment)
             {
                 if (!_slots.TryGetValue(slot.SlotId, out SlotView view))
@@ -152,7 +151,6 @@ namespace Game.Client.UI.Windows
                     ItemDefinition item = Ctx.Content.Items[slot.DefinitionId];
                     _equipped[slot.SlotId] = slot.DefinitionId;
                     ItemSlots.Show(Ctx, view, item, slot.UpgradeLevel, 1);
-                    previewParts.Add(new KeyValuePair<string, Color>(slotDefinition.SlotType, HudPalette.ForRarity(item.Rarity)));
                 }
                 else
                 {
@@ -162,8 +160,9 @@ namespace Game.Client.UI.Windows
             string previewKey = string.Join("|", _equipped.Values);
             if (previewKey != _previewKey)
             {
+                // The portrait is dressed exactly as the character in the world.
                 _previewKey = previewKey;
-                _preview.ShowEquipment(previewParts);
+                _preview.Show(CharacterLooks.Build(Ctx.Content, CharacterLooks.FromEquipment(Ctx.Content, state.Equipment)));
             }
 
             _values[UiKeys.Health].text = text.Format(UiKeys.ValueOfMax, Mathf.CeilToInt(state.Health), Mathf.RoundToInt(state.MaxHealth));

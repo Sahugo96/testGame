@@ -14,5 +14,6 @@ namespace Game.Shared.Content.Items
         public const string Sockets = "Sockets";
         public const string SocketIngredient = "SocketIngredient";
         public const string Affixes = "Affixes";
+        public const string Look = "Look";
     }
 }

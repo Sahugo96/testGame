@@ -567,6 +567,52 @@ def w_orders():
             f'<rect x="62" y="24" width="48" height="26" rx="5" fill="{g(lin(IRON))}" {OUTLINE}/></g>')
 
 
+# ---------- face, costume, artifact, totem ----------
+def mask():
+    m = g(lin([(0, "#ff8a7a"), (0.5, "#d83a3a"), (1, "#7a1218")], 0, 0, 1, 1))
+    gold = g(lin(GOLD))
+    return (f'<path d="M92 30 C104 14 118 16 116 34 C112 28 104 30 98 40 Z" fill="{gold}" {OUTLINE}/>'
+            f'<path d="M10 52 C24 34 50 36 64 48 C78 36 104 34 118 52 C120 76 104 94 84 90 C74 88 68 78 64 70 C60 78 54 88 44 90 C24 94 8 76 10 52 Z" fill="{m}" {OUTLINE}/>'
+            f'<path d="M26 60 C34 52 46 52 54 62 C46 70 34 70 26 60 Z M102 60 C94 52 82 52 74 62 C82 70 94 70 102 60 Z" fill="{INK}"/>'
+            f'<path d="M16 54 C26 42 44 40 58 48 M112 54 C102 42 84 40 70 48" stroke="{gold}" stroke-width="4" fill="none" stroke-linecap="round"/>'
+            f'<path d="M20 70 C22 78 28 84 36 86" stroke="#ffffff77" stroke-width="4" fill="none" stroke-linecap="round"/>')
+
+
+def costume():
+    c = g(lin([(0, "#e06a78"), (0.5, "#b03a48"), (1, "#5e1620")], 0, 0, 1, 1))
+    gold = g(lin(GOLD))
+    return (f'<path d="M42 14 L86 14 L114 38 L100 56 L90 46 L94 114 L34 114 L38 46 L28 56 L14 38 Z" fill="{c}" {OUTLINE}/>'
+            f'<path d="M52 14 L64 40 L76 14 Z" fill="#fff3e6" {THIN}/>'
+            f'<path d="M64 40 L64 114" stroke="{INK}" stroke-width="2.5"/>'
+            f'<path d="M52 14 L64 40 L54 62 L44 30 Z M76 14 L64 40 L74 62 L84 30 Z" fill="{gold}" {THIN}/>'
+            f'<circle cx="64" cy="58" r="4" fill="{gold}" {THIN}/><circle cx="64" cy="74" r="4" fill="{gold}" {THIN}/><circle cx="64" cy="90" r="4" fill="{gold}" {THIN}/>'
+            f'<path d="M14 38 L28 56 M114 38 L100 56" stroke="{gold}" stroke-width="5" stroke-linecap="round"/>'
+            f'<path d="M40 60 C38 76 38 92 40 104" stroke="#ffffff55" stroke-width="4" fill="none" stroke-linecap="round"/>')
+
+
+def artifact():
+    stone = g(lin([(0, "#8a8f9a"), (0.5, "#565b66"), (1, "#2a2d34")], 0, 0, 1, 1))
+    core = g(rad([(0, "#fff6c0"), (0.4, "#ffa42a"), (1, "#c23a00")]))
+    return (f'<path d="M64 8 L104 34 L110 84 L64 120 L18 84 L24 34 Z" fill="{stone}" {OUTLINE}/>'
+            f'<path d="M64 8 L64 34 M104 34 L84 46 M110 84 L86 78 M64 120 L64 96 M18 84 L42 78 M24 34 L44 46" stroke="{INK}" stroke-width="2" opacity="0.6"/>'
+            f'<circle cx="64" cy="64" r="26" fill="{core}" {OUTLINE}/>'
+            f'<path d="M64 44 L70 60 L84 64 L70 68 L64 84 L58 68 L44 64 L58 60 Z" fill="#fff6c0" {THIN}/>'
+            f'<path d="M30 40 C36 32 44 28 52 26" stroke="#ffffff66" stroke-width="4" fill="none" stroke-linecap="round"/>')
+
+
+def totem():
+    w = g(lin(WOOD, 0, 0, 1, 0))
+    wd = g(lin([(0, "#8d5a2e"), (1, "#3f2410")], 0, 0, 1, 0))
+    return (f'<rect x="40" y="96" width="48" height="20" rx="4" fill="{wd}" {OUTLINE}/>'
+            f'<path d="M44 96 L44 40 C44 22 84 22 84 40 L84 96 Z" fill="{w}" {OUTLINE}/>'
+            f'<path d="M44 38 L32 14 L56 28 Z M84 38 L96 14 L72 28 Z" fill="{w}" {OUTLINE}/>'
+            f'<path d="M50 52 L60 56 L52 62 Z M78 52 L68 56 L76 62 Z" fill="#ffd23a" {THIN}/>'
+            f'<path d="M56 68 L64 82 L72 68 Z" fill="{INK}"/>'
+            f'<path d="M50 84 L54 92 L58 84 L62 92 L66 84 L70 92 L74 84 L78 92" stroke="#fbf6e8" stroke-width="3" fill="none" stroke-linejoin="round"/>'
+            f'<path d="M44 70 h8 M76 70 h8 M44 78 h6 M78 78 h6" stroke="{INK}" stroke-width="2.5" opacity="0.6"/>'
+            f'<path d="M50 40 L50 90" stroke="#ffffff55" stroke-width="3.5" stroke-linecap="round"/>')
+
+
 # ---------- emotes ----------
 def e_taunt():
     face = g(rad([(0, "#fff3a0"), (0.6, "#f6c632"), (1, "#c98a10")], 0.4, 0.35, 0.8))
@@ -627,6 +673,10 @@ ICONS = {
         "wolf_core": frame(BG_BEAST, wolf_core, "#7df09a"),
         "wolf_soul": frame(BG_BEAST, wolf_soul, "#6ac8ff"),
         "golem_heart": frame(BG_BEAST, golem_heart, "#ffb347"),
+        "carnival_mask": frame(BG_CLOTH, mask, "#ff6a5a"),
+        "festive_costume": frame(BG_CLOTH, costume, "#e0b040"),
+        "ember_artifact": frame(BG_JEWEL, artifact, "#ff8a2a"),
+        "wolf_totem": frame(BG_BEAST, totem, "#ffd23a"),
         "gold": frame(BG_JEWEL, coin, "#f0c040"),
     },
     "skills": {

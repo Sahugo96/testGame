@@ -28,5 +28,10 @@ namespace Game.Shared.Content.Dto
         public string SocketType;
         /// <summary>Affixes: affix pool id.</summary>
         public string Pool;
+        /// <summary>Look: shape key, main and trim colours ("#RRGGBB"), slot types the item covers while worn.</summary>
+        public string Model;
+        public string Color;
+        public string Trim;
+        public string[] Hides;
     }
 }

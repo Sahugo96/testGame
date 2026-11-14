@@ -8,6 +8,7 @@ namespace Game.Client.World
         // Materials of the figures.
         public static readonly Color Skin = new Color(0.93f, 0.76f, 0.62f);
         public static readonly Color Hair = new Color(0.32f, 0.2f, 0.12f);
+        public static readonly Color Underwear = new Color(0.86f, 0.84f, 0.78f);
         public static readonly Color Eye = new Color(0.08f, 0.07f, 0.09f);
         public static readonly Color Trousers = new Color(0.3f, 0.27f, 0.25f);
         public static readonly Color Boots = new Color(0.24f, 0.16f, 0.1f);
@@ -50,8 +51,6 @@ namespace Game.Client.World
         public static Color Tone(Color color, float factor) =>
             new Color(Mathf.Clamp01(color.r * factor), Mathf.Clamp01(color.g * factor), Mathf.Clamp01(color.b * factor), color.a);
 
-        public static readonly Color LocalPlayer = new Color(0.25f, 0.55f, 1f);
-        public static readonly Color OtherPlayer = new Color(0.3f, 0.85f, 0.45f);
         public static readonly Color DefaultMob = new Color(0.8f, 0.3f, 0.3f);
         public static readonly Color Dead = new Color(0.35f, 0.35f, 0.35f);
         public static readonly Color TargetMarker = new Color(1f, 0.85f, 0.2f);
