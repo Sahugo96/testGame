@@ -3,12 +3,12 @@ using UnityEngine;
 namespace Game.Client.World.Motion
 {
     /// <summary>
-    /// Moves a BVH motion onto the humanoid figure. The two skeletons differ (the file has fifty joints and rests in
-    /// a T-pose, the figure has sixteen and rests with its arms down), so joint angles cannot be copied. Instead, for
+    /// Moves a BVH motion onto the body model. The two skeletons differ (the file has fifty joints and rests in a
+    /// T-pose, the body has sixteen and its arms are spread at another angle), so joint angles cannot be copied. Instead, for
     /// every bone of the figure the direction and turn of the matching BVH joint in the character's space is taken:
     /// in a BVH every joint is unrotated in the rest pose, so a joint's rotation in that space is exactly how far it
-    /// has turned from rest. Limbs are then corrected for the different rest directions (a T-pose arm points sideways,
-    /// ours points down); the body, the head and the feet rest the same way in both and need no correction.
+    /// has turned from rest. Limbs are then corrected for the different directions they point in at rest; the body,
+    /// the head and the feet rest the same way in both and need no correction.
     /// The character does not travel: only the up-and-down motion of the hips is kept, because the server, not the
     /// animation, decides where the player stands.
     /// </summary>
@@ -53,11 +53,9 @@ namespace Game.Client.World.Motion
         /// <summary>The chain from the hips to the ground: its length is the height of the hips when standing.</summary>
         private static readonly string[] LegChain = { "l_upleg_JNT", "l_leg_JNT", "l_foot_JNT", "l_toebase_JNT" };
 
-        /// <summary>In the figure's rest pose arms and legs point straight down.</summary>
-        private static readonly Vector3 LimbRestDirection = Vector3.down;
-
         /// <summary>The clip for the humanoid figure; null (with the reason in `error`) if the skeleton is not the expected one.</summary>
-        public static HumanClip ToHumanClip(BvhMotion motion, out string error)
+        /// <param name="bindDirections">Where each bone of the body model points in its bind pose (HumanModel.BindDirections).</param>
+        public static HumanClip ToHumanClip(BvhMotion motion, Vector3[] bindDirections, out string error)
         {
             int jointCount = motion.Names.Count;
             var jointOf = new int[HumanRig.BoneCount];
@@ -75,7 +73,7 @@ namespace Game.Client.World.Motion
                 jointOf[(int)link.Bone] = joint;
                 correction[(int)link.Bone] = link.Next == null
                     ? Quaternion.identity
-                    : Quaternion.FromToRotation(LimbRestDirection, ToUnity(motion.Offsets[next]).normalized);
+                    : Quaternion.FromToRotation(bindDirections[(int)link.Bone], ToUnity(motion.Offsets[next]).normalized);
                 for (int j = joint; j >= 0; j = motion.Parents[j])
                 {
                     needed[j] = true;

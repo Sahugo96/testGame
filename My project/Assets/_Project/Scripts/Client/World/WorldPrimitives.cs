@@ -21,6 +21,8 @@ namespace Game.Client.World
 
         private static readonly Dictionary<Color32, Material> LitByColor = new Dictionary<Color32, Material>();
         private static readonly Dictionary<Color32, Material> GlowByColor = new Dictionary<Color32, Material>();
+        private static readonly Dictionary<string, Material> Palettes = new Dictionary<string, Material>();
+        private const int HexDigitsPerColor = 6;
         private static readonly Dictionary<PrimitiveType, Mesh> Meshes = new Dictionary<PrimitiveType, Mesh>();
         private static Material _lit;
         private static Material _unlit;
@@ -67,6 +69,38 @@ namespace Game.Client.World
             }
             var material = new Material(source) { color = tint, mainTexture = texture, mainTextureScale = new Vector2(repeats, repeats) };
             Matte(material);
+            return material;
+        }
+
+        /// <summary>
+        /// The shared lit material that paints a mesh by regions: a strip texture of `size` texels, one colour each (the
+        /// mesh's UV points every vertex at its region's texel). Materials are cached by their colours, so characters
+        /// dressed alike share one.
+        /// </summary>
+        public static Material Palette(Color[] colors, int size)
+        {
+            var key = new System.Text.StringBuilder(colors.Length * HexDigitsPerColor);
+            var pixels = new Color32[size];
+            for (int i = 0; i < size; i++)
+            {
+                pixels[i] = i < colors.Length ? (Color32)colors[i] : new Color32(0, 0, 0, byte.MaxValue);
+                key.Append(pixels[i].r.ToString("x2")).Append(pixels[i].g.ToString("x2")).Append(pixels[i].b.ToString("x2"));
+            }
+            string id = key.ToString();
+            if (!Palettes.TryGetValue(id, out Material material) || material == null)
+            {
+                Material source = Lit() != null ? Lit() : _default;
+                if (source == null)
+                {
+                    return null;
+                }
+                var texture = new Texture2D(size, 1, TextureFormat.RGBA32, false) { name = "Palette", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+                texture.SetPixels32(pixels);
+                texture.Apply(false, true);
+                material = new Material(source) { color = Color.white, mainTexture = texture };
+                Matte(material);
+                Palettes[id] = material;
+            }
             return material;
         }
 

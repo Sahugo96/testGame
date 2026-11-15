@@ -23,10 +23,10 @@
 ### `docs/AI_INSTRUCTIONS.md` — процесс работы ИИ (v3)
 §1 Роль :10 · §2 Язык и код :16 · §3 Формат ответа :23 (3.1 начало модуля :25, 3.2 выдача кода :34, 3.3 варианты :43, **3.4 Чего не делать :50**) · §4 Работа по модулям :62 · §5 Что ИИ не может :78 · §6 Неопределённость :88 · **§7 Чек-лист :96** · **§8 Приоритет источников :109** · §9 Как улучшать :122 · §10 Журнал :131
 
-### `docs/00_INDEX.md` — индекс набора (версия набора 43)
+### `docs/00_INDEX.md` — индекс набора (версия набора 44)
 Как пользоваться :6 · Файлы набора :14 · **Карта «тема → файл» :27** · Глоссарий (термины маны, мастерство, связь) :46 · Как обновлять :60 · Журнал изменений набора :69
 
-### `docs/01_DEV_PLAN.md` — проект, архитектура, план (v34)
+### `docs/01_DEV_PLAN.md` — проект, архитектура, план (v35)
 | § | Якорь | Строка |
 |---|-------|--------|
 | 1 | О проекте (жанр, масштаб 10/50/1000+, стиль) | :11 |
@@ -37,13 +37,13 @@
 | 6 | **Соглашения по коду 🔴🟠🟡🟢** (6.1 Игрок :135) | :99 |
 | 7.10 | Расширяемость контента (обработчики, ID, пакеты, мастера, `LegendaryDefinition`) | :143 |
 | 8 | **План модулей 0–21** (таблица :185, описания+критерии :210) | :181 |
-| 9 | **Реестр модулей: вертикальный срез (этапы 1, 1.1, 1.2, 1.3 — сеть, 1.4 — дуэли, 1.5 — группы, 1.6 — крафт, 1.7 — модуль 8, 1.8 — модуль 10, 1.9 — модуль 3, 1.10 — модуль 13, 1.11 — лут на земле, 1.12 — модуль 11, 1.13 — модуль 14, 1.13а — решения по вопросу 79, 1.14 — модуль 20, 1.15 — модуль 17, 1.16 — ревизия перед Unity, 1.17 — модуль 4, 1.18 — модуль 18, 1.19 — ревизия лишней работы, 1.20 — внешний вид, 1.21 — эмоции и анимация из BVH, 1.22 — вид по экипировке)** | :258 |
-| 10 | Проблемы и долги (записи v9, v11–v34 — ограничения среза, сети, дуэлей, групп, крафта, модулей 8, 10, 3, 13, 11, 14, 17, 20, 4, 18, лута, остаток ревизии) | :298 |
-| 11 | Журнал решений (последние — v34; замеры модуля 3 — v19, ревизии — v31) | :333 |
-| 12 | Как обновлять → AI_INSTRUCTIONS §4 | :397 |
-| 13 | **Заморожено :407 / Гибко :418 / Отложено + крючки (с модулями) :423** | :403 |
-| — | Открытые вопросы 29, 39–44, 69, 70, 75, 76, 80–84 | :438 |
-| — | Рекомендации 1,5–10,17–19 | :459 |
+| 9 | **Реестр модулей: вертикальный срез (этапы 1, 1.1, 1.2, 1.3 — сеть, 1.4 — дуэли, 1.5 — группы, 1.6 — крафт, 1.7 — модуль 8, 1.8 — модуль 10, 1.9 — модуль 3, 1.10 — модуль 13, 1.11 — лут на земле, 1.12 — модуль 11, 1.13 — модуль 14, 1.13а — решения по вопросу 79, 1.14 — модуль 20, 1.15 — модуль 17, 1.16 — ревизия перед Unity, 1.17 — модуль 4, 1.18 — модуль 18, 1.19 — ревизия лишней работы, 1.20 — внешний вид, 1.21 — эмоции и анимация из BVH, 1.22 — вид по экипировке, 1.23 — модель героя)** | :258 |
+| 10 | Проблемы и долги (записи v9, v11–v35 — ограничения среза, сети, дуэлей, групп, крафта, модулей 8, 10, 3, 13, 11, 14, 17, 20, 4, 18, лута, остаток ревизии) | :299 |
+| 11 | Журнал решений (последние — v35; замеры модуля 3 — v19, ревизии — v31) | :335 |
+| 12 | Как обновлять → AI_INSTRUCTIONS §4 | :400 |
+| 13 | **Заморожено :410 / Гибко :421 / Отложено + крючки (с модулями) :426** | :406 |
+| — | Открытые вопросы 29, 39–44, 69, 70, 75, 76, 80–84 | :441 |
+| — | Рекомендации 1,5–10,17–19 | :462 |
 
 ### `docs/02_OVERLAY_UI.md` — оверлей, HUD, настройки (v11)
 - **7.13 Оверлей** :11 — идея :13, зоны экрана :15, меню механик :30, правила окон :35, `HudWindowDefinition` :46, каталог окон :63, горячие клавиши :81, реализация (компоненты) :83, **правила UI-кода :85**, персонализация :92
@@ -59,7 +59,7 @@
 - **7.12 Боевые характеристики** :135 — оборона до 100% / многоуровневый крит / порядок урона :137, **первичные характеристики** :144, `StatModifier` :146, статус-эффекты :155, **срез модуля 8** :175, зелья :177
 - Вопросы 1–5, 9, 25, 26, 45, 46, 52–54, 59, 60, 63, 64, 67, 74 :186 · Рекомендации 2–4, 26, 27 :210
 
-### `docs/04_ITEMS_EQUIPMENT.md` — предметы и экипировка (v14)
+### `docs/04_ITEMS_EQUIPMENT.md` — предметы и экипировка (v15)
 - **7.9 Предметы** :12 — `ItemDefinition`/`ItemInstance` :14, **рюкзак-отсеки** :41, **компоненты-свойства (реализация)** :43, редкость (6 уровней, истинные легендарки и реплики) :57, слоты/ингредиенты (рукотворные ядра, извлечение)/overcap :70, **срез модуля 11** :78, божественные (привязка при получении) + «Искра Гефеста» :80
 - **7.9.1 Виды экипировки** :91 — слоты экипировки (кольца по классу; лицо, костюм, артефакт, тотем) :95, типы брони :112, виды оружия :114, правила слотов (`SocketCap`) :123, модель данных :128, **внешний вид (видимые слоты, `Look`)** :137
 - **7.11 Реестр легендарных** (только божественные) :145 (`LegendaryRegistryEntry` :151)
@@ -246,6 +246,7 @@
 | Стартовое меню (одиночная / хост / подключение) | `Client/UI/StartMenuView.cs`; режимы и параметры командной строки — `Host/LaunchOptions.cs`, `Host/GameRoot.cs` |
 | Сборка Windows в один клик (меню Game) | `Editor/BuildMenu.cs` → `My project/Builds/Windows/` (+ `StartServer.bat`, `StopServer.bat` — остановка с сохранением через `server.stop`, `StartHost.bat`); материал фигур для сборки — `Editor/WorldMaterialAsset.cs` → `Resources/Materials/WorldLit.mat`, фигуры — `Client/World/WorldPrimitives.cs` |
 | **Экономия работы сервера и сети** (ревизия v31; правила — `CLAUDE.md`, «Памятка») | индекс имён и общий `NameOf` — `Server/ServerContext.cs`; поиск предмета в сумке — `Inventory.IndexOfInstance`; кэш идентификатора — `ItemInstance.SourceId`; снимки по тикам отправки — `PlayerOutbox.WorldEveryTicks` / `StateEveryTicks` (`GameServer.Tick`, выставляет `ServerNetworkHost`); только изменившееся — `ProtocolCodec.EncodeWorld` / `SameDynamic`, `NetworkClientSession.Complete`, `ServerNetworkHost.SentEntities` / `SentState`; изоляция ошибок команд — `GameServer.RethrowCommandErrors`; тест — `NetworkTests.UnchangedData_IsNotResent_ButTheClientStillSeesItAll`; замер — `tools/LoadTest` |
+| **Модель героя** (этап 1.23) | генератор `tools/BodyGen/build.py` (источники CC0 и лицензии — `tools/BodyGen/source/`, `SOURCE.md`, запуск — `README.md`) → `Resources/Models/human.bytes`; клиент: `Client/World/HumanModel.cs` (чтение файла, сетки, суставы, ориентиры головы), `HumanRig.cs` (`HumanBone`, поза стойки `Idle`, крепления `Mount`), `HumanBody.cs` (суставы + `SkinnedMeshRenderer` тела и деталей), `HumanPaint.cs` (`HumanRegion`, цвета зон), палитра — `WorldPrimitives.Palette`; детали модели: `hair`, `hood`, `cuirass`, `pauldrons`, `bracers`, `greaves`, `boots`, `dome`, `helm`, `skirt`; тест `Tests/EditMode/ModelFileTests.cs` |
 | **Вид персонажа по экипировке** (этап 1.22, вопрос 90; `04` 7.9.1) | данные: `Visible` в `Resources/Content/base/equipment_slots.json` (`EquipmentSlotDto`), компонент `Look` в `items.json` (`Shared/Content/Items/LookComponent.cs`, поля в `ItemComponentDto`), список видимых слотов — `ContentDatabase.VisibleSlots`; сервер: `Server/Systems/SnapshotBuilder.cs` (`LookOf`), кэш — `PlayerCharacter.Look`; протокол: `EntitySnapshot.Look` / `LookOmitted`, `ProtocolCodec` (`EntityHasLook`, `SameLook`), `NetworkClientSession.Complete`; клиент: `Client/World/CharacterLooks.cs` (таблица форм `Shapes`, формы по умолчанию `DefaultModel`, правила скрытия `Covered`), `HumanPaint.cs`, тело — `WorldFigures.HumanBody`, переодевание — `EntityView.SetFigure`, вызов — `EntityViewManager.OnWorldChanged`, портрет — `CharacterPreview.Show`; тесты `Tests/EditMode/AppearanceTests.cs` |
 | **Эмоции и анимации из BVH** (этап 1.21, вопрос 89) | данные `config.Emotes` (`Shared/Content/Dto/EmoteDto.cs`), `config.EmoteCooldownSeconds`; сервер `Server/Systems/EmoteSystem.cs`; протокол `Shared/Protocol/EmoteMessages.cs` (`EmoteCommand`, `EmoteMessage` — идёт через `PlayerOutbox.Replies`); клиент: событие `ClientState.Emote`, `ClientCommands.PlayEmote`, кнопки `Client/UI/Widgets/EmoteBarWidget.cs`, значки `Resources/Icons/emotes`; скелет человечка `Client/World/HumanRig.cs` (`HumanBone`, собирается в `WorldFigures.Creatures.cs`); `Client/World/Motion/`: `BvhMotion.cs` (чтение BVH), `BvhRetarget.cs` (перенос на скелет, таблица имён суставов DeepMotion), `HumanClip.cs`, `HumanClipPlayer.cs`, `HumanClipLibrary.cs` (файлы `Resources/Animations/<имя>.txt`); запуск клипа — `EntityViewManager.OnEmote` → `EntityView.PlayClip`; тесты `Tests/EditMode/EmoteTests.cs` |
 | **Внешний вид** (этап 1.20, вопрос 88) | значки: генератор `tools/IconGen/` (`icons.py` → SVG, `render.js` → PNG, README там же) → `Resources/Icons/<items|skills|statuses|windows>/<Icon>.png`; клиент `Client/UI/IconLibrary.cs` (`ClientContext.Icons`), `Client/UI/Widgets/SlotView.cs` (`SetIcon`, `SetIconTint`), предмет в ячейке — `Client/UI/Widgets/ItemSlots.cs`, статусы — `StatusRowWidget`; цвета рамок — `HudPalette.FrameForRarity`. Мир: фигуры по ключу `VisualShape` — `Client/World/WorldFigures.cs` (реестр, лут), `WorldFigures.Creatures.cs`, `WorldFigures.Stations.cs`; `Figure.cs`, `FigureBuilder.cs`, `FigureMotion.cs`; вид сущности — `EntityView.cs`, выбор фигуры и маркер цели — `EntityViewManager.cs`; формы и общие материалы — `WorldPrimitives.cs` (`Part`, `Colored`, `Glow`, `Textured`), цвета — `WorldPalette.cs`; окружение — `WorldScenery.cs`; материалы `Resources/Materials/WorldLit.mat`, `WorldUnlit.mat` (создаёт `Editor/WorldMaterialAsset.cs`); тест `Tests/EditMode/IconFilesTests.cs` |

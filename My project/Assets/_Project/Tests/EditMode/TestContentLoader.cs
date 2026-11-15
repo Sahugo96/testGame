@@ -25,6 +25,9 @@ namespace Game.Tests
         /// <summary>Pictures of items, skills, statuses and window buttons (Resources/Icons).</summary>
         public static string IconsRoot => Path.Combine(Application.dataPath, "_Project", "Resources", "Icons");
 
+        /// <summary>Models made by tools (Resources/Models).</summary>
+        public static string ModelsRoot => Path.Combine(Application.dataPath, "_Project", "Resources", "Models");
+
         public static object Parse(string json, System.Type type) => JsonUtility.FromJson(json, type);
 #else
         public static string Root => Path.Combine(AppContext.BaseDirectory, ContentPacks.Folder);
@@ -34,6 +37,9 @@ namespace Game.Tests
 
         /// <summary>Pictures (copied next to the test assembly by sim-tests).</summary>
         public static string IconsRoot => Path.Combine(AppContext.BaseDirectory, "Icons");
+
+        /// <summary>Models (copied next to the test assembly by sim-tests).</summary>
+        public static string ModelsRoot => Path.Combine(AppContext.BaseDirectory, "Models");
 
         public static object Parse(string json, Type type) => JsonUtilityLike.Parse(json, type);
 #endif

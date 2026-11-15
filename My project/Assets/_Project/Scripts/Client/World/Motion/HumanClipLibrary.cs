@@ -37,7 +37,12 @@ namespace Game.Client.World.Motion
                 return null;
             }
             BvhMotion motion = BvhMotion.Parse(asset.text, out string error);
-            HumanClip clip = motion == null ? null : BvhRetarget.ToHumanClip(motion, out error);
+            HumanModel model = HumanModel.Get();
+            if (model == null)
+            {
+                return null;
+            }
+            HumanClip clip = motion == null ? null : BvhRetarget.ToHumanClip(motion, model.BindDirections, out error);
             if (clip == null)
             {
                 Debug.LogWarning($"[Motion] Resources/{Folder}{name}.txt cannot be played: {error}.");

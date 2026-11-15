@@ -53,7 +53,7 @@ namespace Game.Client.World
                     for (int i = 0; i < _figure.Limbs.Count; i++)
                     {
                         Figure.Limb limb = _figure.Limbs[i];
-                        limb.Joint.localRotation = Quaternion.Euler(angle * limb.Sign, 0f, 0f);
+                        limb.Joint.localRotation = Quaternion.Euler(angle * limb.Sign, 0f, 0f) * limb.Rest;
                     }
                 }
             }

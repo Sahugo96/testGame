@@ -49,13 +49,13 @@ namespace Game.Client.World
         public void In(Transform joint) => _parent = joint;
 
         /// <summary>Marks an existing joint as one that swings while walking.</summary>
-        public void Swing(Transform joint, float sign) => Figure.Limbs.Add(new Figure.Limb { Joint = joint, Sign = sign });
+        public void Swing(Transform joint, float sign) => Figure.Limbs.Add(new Figure.Limb { Joint = joint, Sign = sign, Rest = joint.localRotation });
 
         /// <summary>A joint that swings while walking (a leg, an arm).</summary>
         public Transform Limb(string name, Vector3 position, float sign)
         {
             Transform joint = Joint(name, position);
-            Figure.Limbs.Add(new Figure.Limb { Joint = joint, Sign = sign });
+            Swing(joint, sign);
             return joint;
         }
 

@@ -31,6 +31,8 @@ namespace Game.Client.World
         {
             public Transform Joint;
             public float Sign;
+            /// <summary>The joint's rotation when the figure stands still: the swing is added to it.</summary>
+            public Quaternion Rest;
         }
 
         /// <summary>A part that turns all the time (a grinding wheel, a gem over a drop).</summary>

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game.Client.World.Motion
 {
-    /// <summary>Plays a <see cref="HumanClip"/> on one figure once: eases in from the rest pose, eases out at the end or when stopped.</summary>
+    /// <summary>Plays a <see cref="HumanClip"/> on one figure once: eases in from the idle pose, eases back to it at the end or when stopped.</summary>
     public sealed class HumanClipPlayer
     {
         private const float BlendSeconds = 0.25f;
@@ -50,10 +50,7 @@ namespace Game.Client.World.Motion
             if (_stopping && _weight <= 0f)
             {
                 _clip = null;
-                for (int bone = 0; bone < HumanRig.BoneCount; bone++)
-                {
-                    _rig.Bones[bone].localRotation = Quaternion.identity;
-                }
+                _rig.Stand();
                 _hips.localPosition = _hipsRest;
                 return;
             }
@@ -61,7 +58,7 @@ namespace Game.Client.World.Motion
             for (int bone = 0; bone < HumanRig.BoneCount; bone++)
             {
                 Quaternion pose = _clip.Rotation((HumanBone)bone, _time);
-                _rig.Bones[bone].rotation = space * (_weight < 1f ? Quaternion.Slerp(Quaternion.identity, pose, _weight) : pose);
+                _rig.Bones[bone].rotation = space * (_weight < 1f ? Quaternion.Slerp(_rig.IdleInModel[bone], pose, _weight) : pose);
             }
             _hips.localPosition = _hipsRest + Vector3.up * (_clip.HipLift(_time) * _rig.HipHeight * _weight);
         }
