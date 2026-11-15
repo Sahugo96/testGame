@@ -30,6 +30,10 @@ namespace Game.Client.UI
         public static readonly Color StatusBuff = new Color(0.12f, 0.35f, 0.16f, 0.9f);
         public static readonly Color StatusDebuff = new Color(0.45f, 0.12f, 0.1f, 0.9f);
         public static readonly Color TextOutline = new Color(0f, 0f, 0f, 0.9f);
+        /// <summary>The title of a window drawn with the skin.</summary>
+        public static readonly Color WindowTitle = new Color(0.93f, 0.89f, 0.78f);
+        /// <summary>A cell that exists in the grid but not in this section of the bag.</summary>
+        public static readonly Color SlotLocked = new Color(1f, 1f, 1f, 0.35f);
         /// <summary>Tint of an icon that cannot be used now (none left in the bag).</summary>
         public static readonly Color IconUnavailable = new Color(0.35f, 0.35f, 0.38f);
         /// <summary>Frame of a slot with an ordinary (common) item.</summary>

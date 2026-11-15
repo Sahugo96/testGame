@@ -39,7 +39,6 @@ namespace Game.Client.Localization
         public const string InsertIngredient = "ui.insert_ingredient";
         public const string ReplaceIngredient = "ui.replace_ingredient";
         public const string NoIngredient = "ui.no_ingredient";
-        public const string CurrencyLine = "ui.currency_line";
         public const string GoldCostLine = "ui.gold_cost";
         public const string DuelChallenge = "duel.challenge";
         public const string DuelIncoming = "duel.incoming";

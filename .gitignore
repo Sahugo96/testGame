@@ -143,3 +143,4 @@ crashlytics-build.properties
 /tools/LoadTest/bin/
 /tools/LoadTest/obj/
 /tools/IconGen/svg/
+/tools/UiGen/svg/

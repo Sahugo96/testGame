@@ -13,6 +13,9 @@ namespace Game.Client.UI.Widgets
     {
         private const float CornerInset = 3f;
         private const float IconInset = 2f;
+        /// <summary>With the skin a cell is a well with a rim: the picture sits inside the rim.</summary>
+        private const float SkinnedIconInset = 6f;
+        private const int FrameSiblingIndex = 1;
         private const float CornerLabelHeight = 16f;
         private const int MinCaptionFont = 8;
 
@@ -24,6 +27,9 @@ namespace Game.Client.UI.Widgets
         private readonly Text _mark;
         private readonly Image _cooldown;
         private readonly HoverTrigger _hover;
+        /// <summary>With the skin: the tinted frame over the cell (rarity) and the highlight under the pointer.</summary>
+        private Image _frame;
+        private Image _highlight;
 
         public SlotView(string name, Transform parent, Font font, float size)
         {
@@ -51,6 +57,51 @@ namespace Game.Client.UI.Widgets
         }
 
         public RectTransform Rect => Background.rectTransform;
+
+        /// <summary>
+        /// Draws the cell with the skin: the background becomes a drawn well, and what used to colour the background
+        /// (filled or not, the rarity frame) colours a frame over it instead. Without the skin's pictures nothing changes.
+        /// </summary>
+        public void UseSkin(UiSkin skin)
+        {
+            if (_frame != null || !skin.Apply(Background, UiSkin.Slot))
+            {
+                return;
+            }
+            _frame = Overlay("Frame", skin, Color.white);
+            _highlight = Overlay("Highlight", skin, HudPalette.Cast);
+            UiFactory.Stretch(_icon.rectTransform, SkinnedIconInset);
+        }
+
+        private Image Overlay(string name, UiSkin skin, Color color)
+        {
+            Image overlay = UiFactory.Panel(name, Background.transform, color, false);
+            UiFactory.Stretch(overlay.rectTransform);
+            skin.Apply(overlay, UiSkin.SlotFrame);
+            overlay.color = color;
+            overlay.enabled = false;
+            overlay.transform.SetSiblingIndex(FrameSiblingIndex);   // over the picture, under the cooldown and the texts
+            return overlay;
+        }
+
+        /// <summary>Highlights the cell under the pointer (skinned cells only).</summary>
+        public void SetHighlight(bool on)
+        {
+            if (_highlight != null)
+            {
+                _highlight.enabled = on;
+            }
+        }
+
+        /// <summary>A cell that is drawn but cannot be used (beyond the capacity of the bag's section): dim and deaf to the pointer.</summary>
+        public void SetLocked(bool locked)
+        {
+            Background.raycastTarget = !locked;
+            if (_frame != null)
+            {
+                Background.color = locked ? HudPalette.SlotLocked : Color.white;
+            }
+        }
 
         public void Bind(Action onEnter, Action onExit, Action<PointerEventData.InputButton> onClick)
         {
@@ -96,9 +147,26 @@ namespace Game.Client.UI.Widgets
 
         public void SetMark(string text) => _mark.text = text;
 
-        public void SetFilled(bool filled) => Background.color = filled ? HudPalette.SlotFilled : HudPalette.SlotBackground;
+        public void SetFilled(bool filled)
+        {
+            if (_frame != null)
+            {
+                _frame.enabled = false;
+                return;
+            }
+            Background.color = filled ? HudPalette.SlotFilled : HudPalette.SlotBackground;
+        }
 
-        public void SetTint(Color color) => Background.color = color;
+        public void SetTint(Color color)
+        {
+            if (_frame != null)
+            {
+                _frame.color = color;
+                _frame.enabled = true;
+                return;
+            }
+            Background.color = color;
+        }
 
         /// <summary>0 = ready, 1 = full cooldown.</summary>
         public void SetCooldown(float fraction) => _cooldown.rectTransform.anchorMax = new Vector2(1f, Mathf.Clamp01(fraction));

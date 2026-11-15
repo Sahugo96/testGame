@@ -18,5 +18,10 @@ namespace Game.Client.UI.Widgets
                 : value.ToString("0.#", CultureInfo.InvariantCulture);
 
         public static string Name(ILocalizationService text, StatId stat) => text.Get(UiKeys.StatPrefix + stat);
+
+        /// <summary>A whole number with its thousands apart: 20 189 473 (a non-breaking space, so it never wraps).</summary>
+        public static string Grouped(long value) => value.ToString("#,0", Thousands);
+
+        private static readonly NumberFormatInfo Thousands = new NumberFormatInfo { NumberGroupSeparator = "\u00A0" };
     }
 }

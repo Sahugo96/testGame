@@ -30,8 +30,15 @@ namespace Game.Client.UI
 
         public static readonly Vector2 WindowSize = new Vector2(460f, 520f);
         public const float WindowHeaderHeight = 32f;
-        public const float BagSlotSize = 64f;
-        public const int BagColumns = 6;
+        public const float BagSlotSize = 60f;
+        public const int BagColumns = 7;
+        /// <summary>A window drawn with the skin (UiSkin): the header plate sits this far from the frame's edge…</summary>
+        public const float SkinFrameInset = 8f;
+        public const float SkinHeaderHeight = 40f;
+        public const float SkinCloseSize = 32f;
+        /// <summary>…and the content this far from the window's sides and bottom.</summary>
+        public const float SkinPadding = 16f;
+        public const float SkinTitleIndent = 18f;
         public const float RowHeight = 24f;
         public const float TooltipWidth = 300f;
         public const float TooltipOffset = 18f;

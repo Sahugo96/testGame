@@ -18,6 +18,10 @@ namespace Game.Client.UI.Windows
         protected readonly RectTransform Content;
         private readonly RectTransform _root;
         private readonly System.Action<HudWindow> _close;
+        private readonly Image _panel;
+        private readonly Image _header;
+        private readonly Text _title;
+        private readonly Button _closeButton;
 
         protected HudWindow(HudWindowDto definition, RectTransform parent, Canvas canvas, ClientContext ctx, Tooltip tooltip, System.Action<HudWindow> focus, System.Action<HudWindow> close)
             : this(definition, parent, canvas, ctx, tooltip, focus, close, HudLayout.WindowSize)
@@ -31,9 +35,11 @@ namespace Game.Client.UI.Windows
             Ctx = ctx;
             Tooltip = tooltip;
             Image panel = UiFactory.Panel($"Window_{definition.Id}", parent, HudPalette.PanelBackground);
+            _panel = panel;
             _root = UiFactory.Place(panel.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, size);
 
             Image header = UiFactory.Panel("Header", _root, HudPalette.WindowHeader);
+            _header = header;
             RectTransform headerRect = header.rectTransform;
             headerRect.anchorMin = new Vector2(0f, 1f);
             headerRect.anchorMax = Vector2.one;
@@ -46,8 +52,10 @@ namespace Game.Client.UI.Windows
             Text title = UiFactory.Label("Title", headerRect, ctx.Font, HudLayout.FontNormal, TextAnchor.MiddleLeft, HudPalette.Text);
             UiFactory.Stretch(title.rectTransform, HudLayout.Gap * 2f);
             title.text = ctx.Text.Get(definition.NameKey);
+            _title = title;
 
             Button closeButton = UiFactory.Button("Close", headerRect, ctx.Font, ctx.Text.Get(UiKeys.Close), () => close(this));
+            _closeButton = closeButton;
             UiFactory.Place((RectTransform)closeButton.transform, Vector2.one, Vector2.one, Vector2.zero,
                 new Vector2(HudLayout.WindowHeaderHeight, HudLayout.WindowHeaderHeight));
 
@@ -57,6 +65,42 @@ namespace Game.Client.UI.Windows
             Content.offsetMin = new Vector2(HudLayout.Margin, HudLayout.Margin);
             Content.offsetMax = new Vector2(-HudLayout.Margin, -HudLayout.WindowHeaderHeight - HudLayout.Gap);
             _root.gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// Draws the window with the skin (UiSkin): a framed panel, a title plate with the name in capitals and a drawn
+        /// close button; the content area moves inside the frame. Call from the constructor of a window, before laying
+        /// out its content. Without the skin's pictures the window stays as it was. True if the skin was applied.
+        /// </summary>
+        protected bool UseSkin()
+        {
+            UiSkin skin = Ctx.Skin;
+            if (!skin.Apply(_panel, UiSkin.Window))
+            {
+                return false;
+            }
+            skin.Apply(_header, UiSkin.Header);
+            RectTransform header = _header.rectTransform;
+            header.offsetMin = new Vector2(HudLayout.SkinFrameInset, -HudLayout.SkinFrameInset - HudLayout.SkinHeaderHeight);
+            header.offsetMax = new Vector2(-HudLayout.SkinFrameInset, -HudLayout.SkinFrameInset);
+
+            _title.text = _title.text.ToUpper(System.Globalization.CultureInfo.CurrentCulture);
+            _title.fontSize = HudLayout.FontLarge;
+            _title.fontStyle = FontStyle.Bold;
+            _title.color = HudPalette.WindowTitle;
+            _title.rectTransform.offsetMin = new Vector2(HudLayout.SkinTitleIndent, 0f);
+
+            var closeImage = (Image)_closeButton.targetGraphic;
+            if (skin.Apply(closeImage, UiSkin.Close))
+            {
+                _closeButton.GetComponentInChildren<Text>().text = string.Empty;
+                float inset = (HudLayout.SkinHeaderHeight - HudLayout.SkinCloseSize) * 0.5f;
+                UiFactory.Place((RectTransform)_closeButton.transform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-inset, 0f),
+                    new Vector2(HudLayout.SkinCloseSize, HudLayout.SkinCloseSize));
+            }
+            Content.offsetMin = new Vector2(HudLayout.SkinPadding, HudLayout.SkinPadding);
+            Content.offsetMax = new Vector2(-HudLayout.SkinPadding, -HudLayout.SkinFrameInset * 2f - HudLayout.SkinHeaderHeight);
+            return true;
         }
 
         public HudWindowDto Definition { get; }
