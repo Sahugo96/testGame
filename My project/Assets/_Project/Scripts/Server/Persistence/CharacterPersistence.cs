@@ -16,6 +16,9 @@ namespace Game.Server.Persistence
     /// </summary>
     public sealed class CharacterPersistence : Systems.IFriendStore
     {
+        private const int FirstRenameNumber = 2;
+        private const int LastRenameNumber = 99;
+
         /// <summary>The local player of single player and host mode: no password.</summary>
         public const string LocalLogin = "local";
 
@@ -109,7 +112,7 @@ namespace Game.Server.Persistence
                 return EntityId.None;
             }
             // A new character's name is checked before the account's live session is replaced: a typo must not kick it.
-            if (_characters.LoadCharacter(login, classId) == null && !CanCreate(login, name, out error))
+            if (_characters.LoadCharacter(login, classId) == null && !CanCreate(login, classId, name, out error))
             {
                 return EntityId.None;
             }
@@ -128,7 +131,15 @@ namespace Game.Server.Persistence
             EntityId id;
             if (record != null)
             {
+                bool renamed = EnsureOwnName(record, login, classId);
                 id = _server.AddPlayer(record);
+                if (renamed)
+                {
+                    _server.GetPlayer(id).Outbox.Chat.Add(new ChatMessage
+                    {
+                        Channel = ChatChannel.System, TextKey = NotificationKeys.CharacterRenamed, SenderName = record.DisplayName,
+                    });
+                }
             }
             else
             {
@@ -138,7 +149,7 @@ namespace Game.Server.Persistence
                     error = LoginErrors.BadName;
                     return EntityId.None;
                 }
-                if (!_characters.TryClaimName(name, login))
+                if (!_characters.TryClaimName(name, login, classId))
                 {
                     error = LoginErrors.NameTaken;
                     return EntityId.None;
@@ -209,7 +220,11 @@ namespace Game.Server.Persistence
         /// <summary>The canonical form of a login: trimmed, lower case (accounts are case-insensitive).</summary>
         public static string Canonical(string login) => (login ?? string.Empty).Trim().ToLowerInvariant();
 
-        private bool CanCreate(string login, string name, out string error)
+        /// <summary>
+        /// A name is one character in the whole world — also among the characters of one account: mail, shops and orders
+        /// are addressed by name, so two characters with one name would share them.
+        /// </summary>
+        private bool CanCreate(string login, string classId, string name, out string error)
         {
             error = null;
             name = (name ?? string.Empty).Trim();
@@ -218,13 +233,40 @@ namespace Game.Server.Persistence
                 error = LoginErrors.BadName;
                 return false;
             }
-            string owner = _characters.LoginOfName(name);
-            if (owner != null && Canonical(owner) != login)
+            if (_characters.TryGetNameOwner(name, out string ownerLogin, out string ownerClass)
+                && (Canonical(ownerLogin) != login || ownerClass != classId))
             {
                 error = LoginErrors.NameTaken;
                 return false;
             }
             return true;
+        }
+
+        /// <summary>
+        /// Saves made before v36 could hold two characters of one account under one name. The name stays with the one
+        /// that enters first; the other is renamed here ("Name2", "Name3"…) and told so. True if the character was renamed.
+        /// </summary>
+        private bool EnsureOwnName(CharacterRecord record, string login, string classId)
+        {
+            if (_characters.TryClaimName(record.DisplayName, login, classId))
+            {
+                return false;
+            }
+            for (int number = FirstRenameNumber; number <= LastRenameNumber; number++)
+            {
+                string suffix = number.ToString(CultureInfo.InvariantCulture);
+                string stem = record.DisplayName.Length + suffix.Length > _config.MaxPlayerNameLength
+                    ? record.DisplayName.Substring(0, _config.MaxPlayerNameLength - suffix.Length)
+                    : record.DisplayName;
+                if (_characters.TryClaimName(stem + suffix, login, classId))
+                {
+                    Log.Warning(LogTags.Server, $"Character '{record.DisplayName}' ({login}/{classId}) shared its name with another character: renamed to '{stem + suffix}'");
+                    record.DisplayName = stem + suffix;
+                    _characters.SaveCharacter(record);
+                    return true;
+                }
+            }
+            return false;   // no free name found: the character keeps the old one (and the shared mail) until renamed by hand
         }
 
         string Systems.IFriendStore.AccountOf(string characterName)

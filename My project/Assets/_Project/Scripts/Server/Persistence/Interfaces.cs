@@ -19,8 +19,16 @@ namespace Game.Server.Persistence
     {
         CharacterRecord LoadCharacter(string login, string classId);
         void SaveCharacter(CharacterRecord character);
-        /// <summary>Claims a character name for an account; false if another account owns it. Atomic.</summary>
-        bool TryClaimName(string name, string login);
+        /// <summary>
+        /// Claims a character name for one character — the account's character of the class. False if another character
+        /// owns it, be it of another account or another class of the same account: mail, shops and orders are addressed
+        /// by name, so a name is one character. A name claimed before the class was recorded goes to the first of the
+        /// account's characters that claims it. Atomic.
+        /// </summary>
+        bool TryClaimName(string name, string login, string classId);
+
+        /// <summary>The character that owns a name; `classId` is null for a name claimed before the class was recorded.</summary>
+        bool TryGetNameOwner(string name, out string login, out string classId);
 
         /// <summary>Whether a character with this name exists in the world (any account).</summary>
         bool NameExists(string name);

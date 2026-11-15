@@ -219,7 +219,7 @@ namespace Game.Tests
             persistence.Leave(id);
 
             var restarted = new ServerHarness();
-            EntityId back = Persistence(restarted, Storage()).Enter("gina", "secret1", null, "Джина", "warrior", false, out _, out _);
+            EntityId back = Persistence(restarted, Storage()).Enter("gina", "secret1", null, "ДжинаВоин", "warrior", false, out _, out _);
             Assert.That(restarted.Player(back).AutoLoot, Is.False, "an account setting: the same for every character");
         }
 
@@ -323,6 +323,75 @@ namespace Game.Tests
                     Assert.That(wrong.Error, Is.EqualTo(LoginErrors.WrongPassword));
                 }
             }
+        }
+
+        [Test]
+        public void OneAccount_CannotNameTwoOfItsCharactersAlike()
+        {
+            var h = new ServerHarness();
+            CharacterPersistence persistence = Persistence(h, Storage());
+            EntityId mage = persistence.Enter("ann", "secret1", null, "Аня", "mage", false, out string error, out _);
+            Assert.That(error, Is.Null);
+
+            EntityId warrior = persistence.Enter("ann", "secret1", null, "аня", "warrior", false, out error, out _);
+            Assert.That(warrior.IsValid, Is.False, "mail, shops and orders are addressed by name: a name is one character");
+            Assert.That(error, Is.EqualTo(LoginErrors.NameTaken));
+            Assert.That(h.Player(mage), Is.Not.Null, "the refused name did not kick the account's character that is in the game");
+
+            warrior = persistence.Enter("ann", "secret1", null, "АняВоин", "warrior", false, out error, out _);
+            Assert.That(error, Is.Null);
+            Assert.That(h.World.Identities.Get(warrior).DisplayName, Is.EqualTo("АняВоин"));
+        }
+
+        [Test]
+        public void OldSave_WithTwoCharactersUnderOneName_SecondIsRenamed_AndMailStaysWithTheFirst()
+        {
+            // A save made before v36: the account's mage and warrior are both "Аня", the name index does not know the class.
+            FileStorage storage = Storage();
+            var first = new ServerHarness();
+            CharacterPersistence setup = Persistence(first, storage);
+            setup.Leave(setup.Enter("ann", "secret1", null, "Аня", "mage", false, out string error, out _));
+            setup.Leave(setup.Enter("ann", "secret1", null, "АняВоин", "warrior", false, out error, out _));
+            Assert.That(error, Is.Null);
+            CharacterRecord record = storage.LoadCharacter("ann", "warrior");
+            record.DisplayName = "Аня";
+            storage.SaveCharacter(record);
+            File.WriteAllText(Path.Combine(_root, "names.json"), new TestJsonCodec().ToJson(new NameIndexRecord
+            {
+                Entries = new[] { new NameEntryRecord { Name = "аня", Login = "ann" } },
+            }));
+
+            var h = new ServerHarness();
+            CharacterPersistence persistence = Persistence(h, Storage());
+            EntityId bob = persistence.Enter("bob", "secret1", null, "Боб", "mage", false, out error, out _);
+            h.PlaceNear(bob, h.FindStation(StationTypes.Mailbox), 1f);
+            h.Send(bob, new SendMailCommand { Recipient = "Аня", Subject = "x", Gold = 5, RequestId = "1" });
+            Assert.That(h.Rejections(bob), Is.Empty);
+
+            EntityId mage = persistence.Enter("ann", "secret1", null, null, "mage", false, out error, out _);
+            Assert.That(h.World.Identities.Get(mage).DisplayName, Is.EqualTo("Аня"), "the first to enter keeps the name");
+            Assert.That(Letters(h, mage), Is.EqualTo(1));
+
+            EntityId warrior = persistence.Enter("ann", "secret1", null, null, "warrior", false, out error, out _);
+            Assert.That(error, Is.Null);
+            Assert.That(h.World.Identities.Get(warrior).DisplayName, Is.EqualTo("Аня2"));
+            Assert.That(Letters(h, warrior), Is.EqualTo(0), "the letter to Аня is not this character's");
+            Assert.That(h.Player(warrior).Outbox.Chat.Any(m => m.TextKey == NotificationKeys.CharacterRenamed && m.SenderName == "Аня2"), Is.True);
+            persistence.Leave(warrior);
+
+            // The new name is saved: next time nothing is renamed again.
+            var restarted = new ServerHarness();
+            CharacterPersistence again = Persistence(restarted, Storage());
+            EntityId back = again.Enter("ann", "secret1", null, null, "warrior", false, out error, out _);
+            Assert.That(restarted.World.Identities.Get(back).DisplayName, Is.EqualTo("Аня2"));
+            Assert.That(restarted.Player(back).Outbox.Chat.Any(m => m.TextKey == NotificationKeys.CharacterRenamed), Is.False);
+        }
+
+        private static int Letters(ServerHarness h, EntityId player)
+        {
+            h.PlaceNear(player, h.FindStation(StationTypes.Mailbox), 1f);
+            h.Send(player, new ViewMailboxCommand());
+            return h.Player(player).Outbox.Replies.OfType<MailboxMessage>().Last().Mail.Length;
         }
 
         private static void Drain(NetworkClientSession session)

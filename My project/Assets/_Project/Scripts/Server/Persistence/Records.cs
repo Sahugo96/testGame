@@ -165,6 +165,8 @@ namespace Game.Server.Persistence
     {
         public string Name;
         public string Login;
+        /// <summary>The class of the account's character that has the name; empty in entries written before v36.</summary>
+        public string ClassId;
     }
 
     /// <summary>Central registry of unique (divine) items: one instance per world (04, 7.9 / 7.11).</summary>

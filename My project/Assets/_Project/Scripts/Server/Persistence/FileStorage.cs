@@ -28,7 +28,8 @@ namespace Game.Server.Persistence
         private readonly IJsonCodec _json;
         private readonly object _namesLock = new object();
         private readonly object _uniqueLock = new object();
-        private Dictionary<string, string> _names;
+        /// <summary>Lower-case name → its owner (the account and the class of the character).</summary>
+        private Dictionary<string, NameEntryRecord> _names;
         private Dictionary<string, UniqueEntryRecord> _unique;
 
         public FileStorage(string root, IJsonCodec json)
@@ -106,24 +107,43 @@ namespace Game.Server.Persistence
             Write(CharacterPath(character.AccountLogin, character.ClassId), character);
         }
 
-        public bool TryClaimName(string name, string login)
+        public bool TryClaimName(string name, string login, string classId)
         {
             string key = name.Trim().ToLowerInvariant();
             lock (_namesLock)
             {
                 LoadNames();
-                if (_names.TryGetValue(key, out string owner))
+                if (_names.TryGetValue(key, out NameEntryRecord owner))
                 {
-                    return string.Equals(owner, login, StringComparison.OrdinalIgnoreCase);
+                    if (!string.Equals(owner.Login, login, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return false;
+                    }
+                    if (owner.ClassId != null)
+                    {
+                        return owner.ClassId == classId;
+                    }
+                    // Claimed before the class was recorded: the first of the account's characters to come takes it.
+                    owner.ClassId = classId;
                 }
-                _names[key] = login;
-                var entries = new List<NameEntryRecord>();
-                foreach (KeyValuePair<string, string> pair in _names)
+                else
                 {
-                    entries.Add(new NameEntryRecord { Name = pair.Key, Login = pair.Value });
+                    _names[key] = new NameEntryRecord { Name = key, Login = login, ClassId = classId };
                 }
-                Write(Path.Combine(_root, NamesFile), new NameIndexRecord { Entries = entries.ToArray() });
+                Write(Path.Combine(_root, NamesFile), new NameIndexRecord { Entries = new List<NameEntryRecord>(_names.Values).ToArray() });
                 return true;
+            }
+        }
+
+        public bool TryGetNameOwner(string name, out string login, out string classId)
+        {
+            lock (_namesLock)
+            {
+                LoadNames();
+                bool found = _names.TryGetValue((name ?? string.Empty).Trim().ToLowerInvariant(), out NameEntryRecord owner);
+                login = found ? owner.Login : null;
+                classId = found ? owner.ClassId : null;
+                return found;
             }
         }
 
@@ -134,7 +154,7 @@ namespace Game.Server.Persistence
             lock (_namesLock)
             {
                 LoadNames();
-                return _names.TryGetValue((name ?? string.Empty).Trim().ToLowerInvariant(), out string login) ? login : null;
+                return _names.TryGetValue((name ?? string.Empty).Trim().ToLowerInvariant(), out NameEntryRecord owner) ? owner.Login : null;
             }
         }
 
@@ -223,11 +243,12 @@ namespace Game.Server.Persistence
             {
                 return;
             }
-            _names = new Dictionary<string, string>();
+            _names = new Dictionary<string, NameEntryRecord>();
             NameIndexRecord record = Read<NameIndexRecord>(Path.Combine(_root, NamesFile));
             foreach (NameEntryRecord entry in record?.Entries ?? new NameEntryRecord[0])
             {
-                _names[entry.Name] = entry.Login;
+                entry.ClassId = ItemRecords.NullIfEmpty(entry.ClassId);   // JsonUtility reads a missing field as ""
+                _names[entry.Name] = entry;
             }
         }
 

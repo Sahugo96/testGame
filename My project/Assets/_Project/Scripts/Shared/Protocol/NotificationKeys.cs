@@ -56,6 +56,8 @@ namespace Game.Shared.Protocol
         public const string OrderFulfilled = "notify.order_fulfilled";
         public const string OrderCancelled = "notify.order_cancelled";
         public const string LootVoteStarted = "notify.loot_vote_started";
+        /// <summary>System chat line ({1} — the new name): a character that shared its name was renamed.</summary>
+        public const string CharacterRenamed = "notify.character_renamed";
         public const string LootVotePassed = "notify.loot_vote_passed";
         public const string LootVoteFailed = "notify.loot_vote_failed";
         public const string LootVoteCancelled = "notify.loot_vote_cancelled";
