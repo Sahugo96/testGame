@@ -2,8 +2,11 @@ using System.Linq;
 using Game.Server.Items;
 using Game.Server.Players;
 using Game.Shared.Content;
+using Game.Shared.Content.Dto;
+using Game.Shared.Content.Items;
 using Game.Shared.Core;
 using Game.Shared.Protocol;
+using Game.Shared.Rules;
 using NUnit.Framework;
 
 namespace Game.Tests
@@ -104,6 +107,77 @@ namespace Game.Tests
             h.Send(warrior, new UpgradeItemCommand { ItemInstanceId = player.Equipment["MainHand"].SourceId, StationId = whetstone });
 
             Assert.That(player.Stats.Get(StatId.DamageBonus), Is.EqualTo(before + 0.1f * 0.1f).Within(0.0001f), "iron sword +10% damage bonus × 1.1");
+        }
+
+        [Test]
+        public void UpgradeBonus_GrowsByTheSameStepEveryLevel_NotCompounding()
+        {
+            var h = new ServerHarness();
+            EntityId warrior = h.AddPlayer("warrior");
+            PlayerCharacter player = h.Player(warrior);
+            UpgradeRuleDto rule = RuleOf(h, player.Equipment["MainHand"]);
+            float swordBonus = StatOf(h, player.Equipment["MainHand"], StatId.DamageBonus);
+            float atZero = player.Stats.Get(StatId.DamageBonus);
+            float previous = atZero;
+
+            for (int level = 1; level <= rule.MaxLevel; level++)
+            {
+                UpgradeEquipped(h, warrior, "MainHand");
+                float now = player.Stats.Get(StatId.DamageBonus);
+                Assert.That(now - previous, Is.EqualTo(swordBonus * rule.StatBonusPerLevel).Within(0.0001f), "step to +" + level);
+                previous = now;
+            }
+
+            Assert.That(player.Equipment["MainHand"].UpgradeLevel, Is.EqualTo(rule.MaxLevel));
+            Assert.That(previous - atZero, Is.EqualTo(swordBonus * rule.StatBonusPerLevel * rule.MaxLevel).Within(0.0001f),
+                "+10 at 10% per level doubles the sword's bonus, it does not multiply it by 1.1 ten times");
+        }
+
+        [Test]
+        public void Upgrade_StrengthensBonuses_ButNotThePenaltiesOfTheItem()
+        {
+            var h = new ServerHarness();
+            EntityId warrior = h.AddPlayer("warrior");
+            PlayerCharacter player = h.Player(warrior);
+            Assert.That(StatOf(h, player.Equipment["Body"], StatId.MoveSpeed), Is.LessThan(0f), "plate armour slows its wearer down");
+            float speed = player.Stats.Get(StatId.MoveSpeed);
+            float defense = player.Stats.Get(StatId.Defense);
+
+            UpgradeEquipped(h, warrior, "Body");
+
+            Assert.That(player.Equipment["Body"].UpgradeLevel, Is.EqualTo(1));
+            Assert.That(player.Stats.Get(StatId.Defense), Is.GreaterThan(defense));
+            Assert.That(player.Stats.Get(StatId.MoveSpeed), Is.EqualTo(speed).Within(0.0001f), "a sharpened armour is not slower");
+        }
+
+        /// <summary>One successful attempt on the equipped item, with the gold of the step in the wallet.</summary>
+        private static void UpgradeEquipped(ServerHarness h, EntityId playerId, string slotId)
+        {
+            PlayerCharacter player = h.Player(playerId);
+            ItemInstance item = player.Equipment[slotId];
+            EntityId whetstone = h.FindStation(StationTypes.Whetstone);
+            h.PlaceNear(playerId, whetstone, 2f);
+            h.Server.Wallet.Credit(player, h.Content.Config.GoldCurrencyId, RuleOf(h, item).Steps[item.UpgradeLevel].GoldCost,
+                "test:upgrade:" + item.UpgradeLevel, "test");
+            h.Random.Value = 0f;
+            h.Send(playerId, new UpgradeItemCommand { ItemInstanceId = item.SourceId, StationId = whetstone });
+        }
+
+        private static UpgradeRuleDto RuleOf(ServerHarness h, ItemInstance item) =>
+            h.Content.UpgradeRules[h.Content.Items[item.DefinitionId].Get<UpgradeableComponent>().RulesId];
+
+        /// <summary>The value the item's definition gives to the stat (0 if none).</summary>
+        private static float StatOf(ServerHarness h, ItemInstance item, StatId stat)
+        {
+            float value = 0f;
+            foreach (StatModifier modifier in h.Content.Items[item.DefinitionId].Get<StatsComponent>().Modifiers)
+            {
+                if (modifier.Stat == stat)
+                {
+                    value += modifier.Value;
+                }
+            }
+            return value;
         }
 
         [Test]

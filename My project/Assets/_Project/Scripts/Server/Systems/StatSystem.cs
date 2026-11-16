@@ -112,11 +112,10 @@ namespace Game.Server.Systems
 
         private static void AddScaled(StatSheet sheet, StatModifier template, float upgrade, string sourceId)
         {
-            float value = template.Op == ModifierOp.Multiply ? template.Value : template.Value * upgrade;
-            sheet.AddModifier(new StatModifier(template.Stat, template.Op, value, sourceId));
+            sheet.AddModifier(new StatModifier(template.Stat, template.Op, UpgradeMath.Scale(template.Op, template.Value, upgrade), sourceId));
         }
 
-        /// <summary>Upgrade level strengthens the item's additive and percent bonuses (04, 7.14.1).</summary>
+        /// <summary>Upgrade level strengthens the item's additive and percent bonuses, not its penalties (04, 7.14.1).</summary>
         public float UpgradeMultiplier(ItemDefinition definition, int upgradeLevel)
         {
             UpgradeableComponent upgradeable = definition.Get<UpgradeableComponent>();

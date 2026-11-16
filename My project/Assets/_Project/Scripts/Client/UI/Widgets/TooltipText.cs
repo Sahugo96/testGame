@@ -54,7 +54,7 @@ namespace Game.Client.UI.Widgets
             {
                 foreach (StatModifier modifier in stats.Modifiers)
                 {
-                    float scaled = modifier.Op == ModifierOp.Multiply ? modifier.Value : modifier.Value * upgrade;
+                    float scaled = UpgradeMath.Scale(modifier.Op, modifier.Value, upgrade);
                     string value = modifier.Op == ModifierOp.Add
                         ? StatFormat.Value(text, modifier.Stat, scaled)
                         : text.Format(UiKeys.Percent, (scaled * PercentFactor).ToString("0.#", CultureInfo.InvariantCulture));
@@ -63,7 +63,7 @@ namespace Game.Client.UI.Widgets
             }
             foreach (AffixSnapshot affix in affixes ?? new AffixSnapshot[0])
             {
-                float scaled = affix.Op == ModifierOp.Multiply ? affix.Value : affix.Value * upgrade;
+                float scaled = UpgradeMath.Scale(affix.Op, affix.Value, upgrade);
                 string value = affix.Op == ModifierOp.Add
                     ? StatFormat.Value(text, affix.Stat, scaled)
                     : text.Format(UiKeys.Percent, (scaled * PercentFactor).ToString("0.#", CultureInfo.InvariantCulture));
